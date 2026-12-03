@@ -202,24 +202,35 @@ test("Source invariants match Ruum branding, alt bindings, JSON-LD, and lazy scr
   );
 });
 
+function resolveBuiltClientDir() {
+  if (existsSync(new URL("../dist/client/index.html", import.meta.url))) {
+    return "dist/client";
+  }
+  if (existsSync(new URL("../dist/index.html", import.meta.url))) {
+    return "dist";
+  }
+  return null;
+}
+
 test("Built dist/ outputs include llms.txt, JSON-LD @graph, localized metadata, and SSR screenshot", () => {
-  if (!existsSync(new URL("../dist/index.html", import.meta.url))) {
+  const builtDir = resolveBuiltClientDir();
+  if (!builtDir) {
     return;
   }
 
-  const llmsPath = new URL("../dist/llms.txt", import.meta.url);
-  assert.equal(existsSync(llmsPath), true, "dist/llms.txt must exist");
+  const llmsPath = new URL(`../${builtDir}/llms.txt`, import.meta.url);
+  assert.equal(existsSync(llmsPath), true, `${builtDir}/llms.txt must exist`);
   const llmsTxt = readFileSync(llmsPath, "utf8");
-  assert.ok(llmsTxt.startsWith("# Ruum"), "dist/llms.txt must start with # Ruum");
+  assert.ok(llmsTxt.startsWith("# Ruum"), `${builtDir}/llms.txt must start with # Ruum`);
 
   const builtPages = [
-    { file: "dist/index.html", copy: en },
-    { file: "dist/zh/index.html", copy: zh },
-    { file: "dist/ja/index.html", copy: ja },
-    { file: "dist/ko/index.html", copy: ko },
-    { file: "dist/download/index.html", copy: en },
-    { file: "dist/zh/download/index.html", copy: zh },
-    { file: "dist/changelog/index.html", copy: en },
+    { file: `${builtDir}/index.html`, copy: en },
+    { file: `${builtDir}/zh/index.html`, copy: zh },
+    { file: `${builtDir}/ja/index.html`, copy: ja },
+    { file: `${builtDir}/ko/index.html`, copy: ko },
+    { file: `${builtDir}/download/index.html`, copy: en },
+    { file: `${builtDir}/zh/download/index.html`, copy: zh },
+    { file: `${builtDir}/changelog/index.html`, copy: en },
   ];
 
   for (const { file, copy } of builtPages) {
@@ -238,10 +249,10 @@ test("Built dist/ outputs include llms.txt, JSON-LD @graph, localized metadata, 
   }
 
   const builtHomePages = [
-    { file: "dist/index.html", copy: en },
-    { file: "dist/zh/index.html", copy: zh },
-    { file: "dist/ja/index.html", copy: ja },
-    { file: "dist/ko/index.html", copy: ko },
+    { file: `${builtDir}/index.html`, copy: en },
+    { file: `${builtDir}/zh/index.html`, copy: zh },
+    { file: `${builtDir}/ja/index.html`, copy: ja },
+    { file: `${builtDir}/ko/index.html`, copy: ko },
   ];
 
   for (const { file, copy } of builtHomePages) {
