@@ -9,12 +9,16 @@ import {
 
 export const prerender = false;
 
-const LIVE_CACHE_CONTROL = "public, max-age=300, s-maxage=1800, stale-while-revalidate=1800";
-const FALLBACK_CACHE_CONTROL = "public, max-age=60, s-maxage=60";
+const LIVE_CACHE_CONTROL = "public, max-age=60, s-maxage=300, stale-while-revalidate=60";
+const FIRST_FAILURE_BACKOFF_SECONDS = 300;
+const SECOND_FAILURE_BACKOFF_SECONDS = 3600;
+const BACKOFF_STATE_TTL_SECONDS = 7200;
+const BACKOFF_STATE_PATH = "/__internal/releases-backoff";
 
 interface EdgeCache {
   match(request: Request | string): Promise<Response | undefined>;
   put(request: Request | string, response: Response): Promise<void>;
+  delete?(request: Request | string): Promise<boolean>;
 }
 
 const fallbackPayload = bundledReleases as unknown as ReleasesPayload;
@@ -58,6 +62,7 @@ function jsonResponse(
   payload: ReleasesPayload,
   source: "live" | "fallback",
   cacheControl: string,
+  extraHeaders?: Record<string, string>,
 ): Response {
   return new Response(JSON.stringify(payload), {
     status: 200,
@@ -65,13 +70,73 @@ function jsonResponse(
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": cacheControl,
       "X-Releases-Source": source,
+      ...extraHeaders,
     },
   });
+}
+
+async function readFailureCount(cache: EdgeCache | null, key: Request): Promise<number> {
+  if (!cache) return 0;
+  try {
+    const matched = await cache.match(key);
+    if (!matched) return 0;
+    const data = (await matched.json()) as { failures?: unknown } | null;
+    return typeof data?.failures === "number" && data.failures > 0 ? data.failures : 0;
+  } catch {
+    return 0;
+  }
+}
+
+async function writeFailureCount(
+  cache: EdgeCache | null,
+  key: Request,
+  failures: number,
+): Promise<void> {
+  if (!cache) return;
+  try {
+    await cache.put(
+      key,
+      new Response(JSON.stringify({ failures }), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": `public, max-age=${BACKOFF_STATE_TTL_SECONDS}`,
+        },
+      }),
+    );
+  } catch {
+    // Non-fatal: backoff state write failure must not fail the response
+  }
+}
+
+async function clearFailureCount(cache: EdgeCache | null, key: Request): Promise<void> {
+  if (!cache) return;
+  try {
+    if (typeof cache.delete === "function") {
+      await cache.delete(key);
+    } else {
+      await cache.put(
+        key,
+        new Response(JSON.stringify({ failures: 0 }), {
+          status: 200,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "public, max-age=0",
+          },
+        }),
+      );
+    }
+  } catch {
+    // Non-fatal: backoff state clear failure must not fail the response
+  }
 }
 
 export const GET: APIRoute = async ({ request }) => {
   const cache = getEdgeCache();
   const cacheKey = new Request(new URL("/api/releases.json", request.url).toString(), {
+    method: "GET",
+  });
+  const backoffKey = new Request(new URL(BACKOFF_STATE_PATH, request.url).toString(), {
     method: "GET",
   });
 
@@ -104,10 +169,29 @@ export const GET: APIRoute = async ({ request }) => {
       } catch {
         // Non-fatal: cache write failure must not fail the response
       }
+      await clearFailureCount(cache, backoffKey);
     }
 
     return response;
   } catch {
-    return jsonResponse(fallbackPayload, "fallback", FALLBACK_CACHE_CONTROL);
+    const previousFailures = await readFailureCount(cache, backoffKey);
+    const nextFailures = previousFailures >= 1 ? 2 : 1;
+    const retrySeconds =
+      nextFailures === 1 ? FIRST_FAILURE_BACKOFF_SECONDS : SECOND_FAILURE_BACKOFF_SECONDS;
+    const fallbackCacheControl = `public, max-age=60, s-maxage=${retrySeconds}`;
+    const response = jsonResponse(fallbackPayload, "fallback", fallbackCacheControl, {
+      "X-Releases-Retry-After": String(retrySeconds),
+    });
+
+    await writeFailureCount(cache, backoffKey, nextFailures);
+    if (cache) {
+      try {
+        await cache.put(cacheKey, response.clone());
+      } catch {
+        // Non-fatal: cache write failure must not fail the response
+      }
+    }
+
+    return response;
   }
 };

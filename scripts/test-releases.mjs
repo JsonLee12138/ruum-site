@@ -343,87 +343,88 @@ test("releases-core fetchGitHubReleasesPayload handles live success, partial rep
   );
 });
 
-test("/api/releases.json GET handles cache miss -> live write, cache hit, and upstream fallback without cache poisoning", async () => {
+function createMockCaches() {
+  const store = new Map();
+  const keyOf = (req) => (typeof req === "string" ? req : req.url);
+  return {
+    store,
+    caches: {
+      default: {
+        async match(key) {
+          const hit = store.get(keyOf(key));
+          return hit ? hit.clone() : undefined;
+        },
+        async put(key, res) {
+          store.set(keyOf(key), res.clone());
+        },
+        async delete(key) {
+          return store.delete(keyOf(key));
+        },
+      },
+    },
+  };
+}
+
+test("/api/releases.json GET handles cache miss -> live write, cache hit, and 5m -> 1h failure backoff with recovery reset", async () => {
   assert.equal(apiRoute.prerender, false);
+
+  const apiUrl = "https://ruum.example.com/api/releases.json";
+  const makeRequest = () => ({ request: new Request(apiUrl) });
+  const liveFetch = async (url) => {
+    const target = String(url);
+    if (target.endsWith("/repos/JsonLee12138/Ruum")) {
+      return new Response(JSON.stringify({ stargazers_count: 99 }), { status: 200 });
+    }
+    if (target.includes("/releases?")) {
+      return new Response(JSON.stringify([makeRawRelease("v0.2.5", false)]), { status: 200 });
+    }
+    return new Response(SAMPLE_CHANGELOG, { status: 200 });
+  };
 
   // 1. Cache miss + live GitHub success
   {
-    const putCalls = [];
-    const mockCaches = {
-      default: {
-        async match() {
-          return undefined;
-        },
-        async put(key, res) {
-          putCalls.push({ key, res });
-        },
-      },
-    };
-
-    const res = await withPatchedGlobals(
-      {
-        caches: mockCaches,
-        fetch: async (url) => {
-          const target = String(url);
-          if (target.endsWith("/repos/JsonLee12138/Ruum")) {
-            return new Response(JSON.stringify({ stargazers_count: 99 }), { status: 200 });
-          }
-          if (target.includes("/releases?")) {
-            return new Response(JSON.stringify([makeRawRelease("v0.2.5", false)]), { status: 200 });
-          }
-          return new Response(SAMPLE_CHANGELOG, { status: 200 });
-        },
-      },
-      () =>
-        apiRoute.GET({
-          request: new Request("https://ruum.example.com/api/releases.json"),
-        }),
+    const mock = createMockCaches();
+    const res = await withPatchedGlobals({ caches: mock.caches, fetch: liveFetch }, () =>
+      apiRoute.GET(makeRequest()),
     );
 
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("X-Releases-Source"), "live");
-    assert.match(res.headers.get("Cache-Control") || "", /s-maxage=1800/);
+    const cc = res.headers.get("Cache-Control") || "";
+    assert.match(cc, /max-age=60/);
+    assert.match(cc, /s-maxage=300/);
     const body = await res.json();
     assert.equal(body.stars, 99);
     assert.equal(body.stable.tag, "v0.2.5");
-    assert.equal(putCalls.length, 1);
-    assert.equal(putCalls[0].res.headers.get("X-Releases-Source"), "live");
+    assert.equal(mock.store.has(apiUrl), true);
+    assert.equal(mock.store.get(apiUrl).headers.get("X-Releases-Source"), "live");
   }
 
   // 2. Cache hit returns cached response without calling fetch
   {
-    let fetchCalls = 0;
-    const cachedResponse = new Response(JSON.stringify({ ...bundledReleases, stars: 77 }), {
-      status: 200,
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=300, s-maxage=1800, stale-while-revalidate=1800",
-        "X-Releases-Source": "live",
-      },
-    });
-    const mockCaches = {
-      default: {
-        async match() {
-          return cachedResponse;
+    const mock = createMockCaches();
+    mock.store.set(
+      apiUrl,
+      new Response(JSON.stringify({ ...bundledReleases, stars: 77 }), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=60",
+          "X-Releases-Source": "live",
         },
-        async put() {
-          throw new Error("put must not be called on cache hit");
-        },
-      },
-    };
+      }),
+    );
 
+    let fetchCalls = 0;
     const res = await withPatchedGlobals(
       {
-        caches: mockCaches,
+        caches: mock.caches,
         fetch: async () => {
           fetchCalls += 1;
           throw new Error("fetch must not be called on cache hit");
         },
       },
-      () =>
-        apiRoute.GET({
-          request: new Request("https://ruum.example.com/api/releases.json"),
-        }),
+      () => apiRoute.GET(makeRequest()),
     );
 
     assert.equal(fetchCalls, 0);
@@ -433,40 +434,75 @@ test("/api/releases.json GET handles cache miss -> live write, cache hit, and up
     assert.equal(body.stars, 77);
   }
 
-  // 3. Upstream GitHub error returns fallback with short cache headers and does NOT write to caches.default
+  // 3. Two-stage failure backoff: 5m -> 1h -> cap 1h -> recovery reset -> 5m again
   {
-    const putCalls = [];
-    const mockCaches = {
-      default: {
-        async match() {
-          return undefined;
-        },
-        async put(key, res) {
-          putCalls.push({ key, res });
-        },
-      },
+    const mock = createMockCaches();
+    let fetchCalls = 0;
+    const failingFetch = async () => {
+      fetchCalls += 1;
+      return new Response("bad gateway", { status: 502 });
     };
 
-    const res = await withPatchedGlobals(
-      {
-        caches: mockCaches,
-        fetch: async () => new Response("bad gateway", { status: 502 }),
-      },
-      () =>
-        apiRoute.GET({
-          request: new Request("https://ruum.example.com/api/releases.json"),
-        }),
+    // 1st failure: 5 minutes (300s)
+    const fail1 = await withPatchedGlobals({ caches: mock.caches, fetch: failingFetch }, () =>
+      apiRoute.GET(makeRequest()),
     );
+    assert.equal(fail1.status, 200);
+    assert.equal(fail1.headers.get("X-Releases-Source"), "fallback");
+    assert.equal(fail1.headers.get("X-Releases-Retry-After"), "300");
+    assert.match(fail1.headers.get("Cache-Control") || "", /s-maxage=300/);
+    const fail1Body = await fail1.json();
+    assert.equal(fail1Body.stars, bundledReleases.stars);
+    assert.equal(fail1Body.stable.tag, bundledReleases.stable.tag);
+    assert.equal(fetchCalls, 3);
 
-    assert.equal(res.status, 200);
-    assert.equal(res.headers.get("X-Releases-Source"), "fallback");
-    const cacheControl = res.headers.get("Cache-Control") || "";
-    assert.match(cacheControl, /s-maxage=60/);
-    assert.equal(cacheControl.includes("s-maxage=1800"), false);
-    assert.equal(putCalls.length, 0);
-    const body = await res.json();
-    assert.equal(body.stars, bundledReleases.stars);
-    assert.equal(body.stable.tag, bundledReleases.stable.tag);
+    // Immediate subsequent request hits cached fallback without calling fetch
+    const fail1Cached = await withPatchedGlobals({ caches: mock.caches, fetch: failingFetch }, () =>
+      apiRoute.GET(makeRequest()),
+    );
+    assert.equal(fetchCalls, 3);
+    assert.equal(fail1Cached.headers.get("X-Releases-Source"), "fallback");
+    assert.equal(fail1Cached.headers.get("X-Releases-Retry-After"), "300");
+
+    // Simulate 5-minute TTL expiring on /api/releases.json while backoff marker persists
+    mock.store.delete(apiUrl);
+    const fail2 = await withPatchedGlobals({ caches: mock.caches, fetch: failingFetch }, () =>
+      apiRoute.GET(makeRequest()),
+    );
+    assert.equal(fail2.status, 200);
+    assert.equal(fail2.headers.get("X-Releases-Source"), "fallback");
+    assert.equal(fail2.headers.get("X-Releases-Retry-After"), "3600");
+    assert.match(fail2.headers.get("Cache-Control") || "", /s-maxage=3600/);
+
+    // 3rd consecutive failure stays capped at 1 hour (3600s)
+    mock.store.delete(apiUrl);
+    const fail3 = await withPatchedGlobals({ caches: mock.caches, fetch: failingFetch }, () =>
+      apiRoute.GET(makeRequest()),
+    );
+    assert.equal(fail3.status, 200);
+    assert.equal(fail3.headers.get("X-Releases-Source"), "fallback");
+    assert.equal(fail3.headers.get("X-Releases-Retry-After"), "3600");
+    assert.match(fail3.headers.get("Cache-Control") || "", /s-maxage=3600/);
+
+    // Recovery: live fetch succeeds and clears backoff marker
+    mock.store.delete(apiUrl);
+    const recovered = await withPatchedGlobals({ caches: mock.caches, fetch: liveFetch }, () =>
+      apiRoute.GET(makeRequest()),
+    );
+    assert.equal(recovered.status, 200);
+    assert.equal(recovered.headers.get("X-Releases-Source"), "live");
+    assert.match(recovered.headers.get("Cache-Control") || "", /s-maxage=300/);
+
+    // Next failure after recovery resets back to 5 minutes (300s)
+    mock.store.delete(apiUrl);
+    const failAfterRecovery = await withPatchedGlobals(
+      { caches: mock.caches, fetch: failingFetch },
+      () => apiRoute.GET(makeRequest()),
+    );
+    assert.equal(failAfterRecovery.status, 200);
+    assert.equal(failAfterRecovery.headers.get("X-Releases-Source"), "fallback");
+    assert.equal(failAfterRecovery.headers.get("X-Releases-Retry-After"), "300");
+    assert.match(failAfterRecovery.headers.get("Cache-Control") || "", /s-maxage=300/);
   }
 });
 

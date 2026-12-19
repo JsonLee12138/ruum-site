@@ -7,6 +7,10 @@ import {
 } from "../src/lib/releases-core.ts";
 
 const OUT_PATH = path.resolve(process.cwd(), "src/data/releases.json");
+const STRICT =
+  process.env.SYNC_RELEASES_STRICT === "1" ||
+  process.env.SYNC_RELEASES_STRICT === "true" ||
+  process.argv.includes("--strict");
 
 function readFallbackStars() {
   if (!fs.existsSync(OUT_PATH)) return 8;
@@ -34,12 +38,15 @@ async function main() {
       `[sync-releases] Updated ${OUT_PATH} (stable: ${payload.stable?.tag ?? "none"}, beta: ${payload.beta?.tag ?? "none"}, changelog entries: ${payload.changelog.length})`,
     );
   } catch (error) {
-    if (fs.existsSync(OUT_PATH)) {
-      const message = error instanceof Error ? error.message : String(error);
+    const message = error instanceof Error ? error.message : String(error);
+    if (!STRICT && fs.existsSync(OUT_PATH)) {
       console.warn(
         `[sync-releases] Network sync skipped (${message}); preserving existing ${OUT_PATH}`,
       );
       return;
+    }
+    if (STRICT) {
+      console.error(`[sync-releases] Strict sync failed (${message}); aborting.`);
     }
     throw error;
   }

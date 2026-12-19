@@ -9,7 +9,7 @@ export type { ChangelogEntry, NormalizedRelease, ReleaseAssetDownload, ReleasesP
 
 const API_ENDPOINT = "/api/releases.json";
 const CACHE_KEY = "ruum-releases-api-v1";
-const CACHE_TTL_MS = 10 * 60 * 1000;
+const CACHE_TTL_MS = 60 * 1000;
 
 let inFlightRequest: Promise<ReleasesPayload | null> | null = null;
 

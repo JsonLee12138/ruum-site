@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-11-25T06:35:25.641Z",
+  "generatedAt": "2026-12-19T05:47:45.242Z",
   "repo": "JsonLee12138/Ruum",
   "workerOrigin": "https://ruum-updates.jsonlee12138.com",
-  "stars": 11,
+  "stars": 13,
   "stable": {
-    "tag": "v0.2.4",
-    "name": "ruum 0.2.4",
-    "publishedAt": "2026-11-24T14:18:39Z",
+    "tag": "v0.2.10",
+    "name": "ruum 0.2.10",
+    "publishedAt": "2026-12-16T08:08:01Z",
     "prerelease": false,
-    "htmlUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.4",
-    "sha256sumsUrl": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/SHA256SUMS",
-    "homebrewCaskUrl": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum.rb",
+    "htmlUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.10",
+    "sha256sumsUrl": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/SHA256SUMS",
+    "homebrewCaskUrl": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum.rb",
     "downloads": {
       "macos": [
         {
           "arch": "aarch64",
           "format": ".dmg",
           "label": "Disk Image (.dmg)",
-          "filename": "ruum-0.2.4-aarch64-macos.dmg",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-macos.dmg",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-macos.dmg.sha256",
-          "size": 21497926
+          "filename": "ruum-0.2.10-aarch64-macos.dmg",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-macos.dmg",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-macos.dmg.sha256",
+          "size": 36209601
         },
         {
           "arch": "aarch64",
           "format": ".pkg",
           "label": "Installer (.pkg)",
-          "filename": "ruum-0.2.4-aarch64-macos.pkg",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-macos.pkg",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-macos.pkg.sha256",
-          "size": 20069098
+          "filename": "ruum-0.2.10-aarch64-macos.pkg",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-macos.pkg",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-macos.pkg.sha256",
+          "size": 32934389
         },
         {
           "arch": "aarch64",
           "format": ".zip",
           "label": "App Archive (.zip)",
-          "filename": "ruum-0.2.4-aarch64-macos.zip",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-macos.zip",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-macos.zip.sha256",
-          "size": 20068015
+          "filename": "ruum-0.2.10-aarch64-macos.zip",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-macos.zip",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-macos.zip.sha256",
+          "size": 32933311
         },
         {
           "arch": "x86_64",
           "format": ".dmg",
           "label": "Disk Image (.dmg)",
-          "filename": "ruum-0.2.4-x86_64-macos.dmg",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-macos.dmg",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-macos.dmg.sha256",
-          "size": 23680858
+          "filename": "ruum-0.2.10-x86_64-macos.dmg",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-macos.dmg",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-macos.dmg.sha256",
+          "size": 40318409
         },
         {
           "arch": "x86_64",
           "format": ".pkg",
           "label": "Installer (.pkg)",
-          "filename": "ruum-0.2.4-x86_64-macos.pkg",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-macos.pkg",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-macos.pkg.sha256",
-          "size": 21832964
+          "filename": "ruum-0.2.10-x86_64-macos.pkg",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-macos.pkg",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-macos.pkg.sha256",
+          "size": 35702323
         },
         {
           "arch": "x86_64",
           "format": ".zip",
           "label": "App Archive (.zip)",
-          "filename": "ruum-0.2.4-x86_64-macos.zip",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-macos.zip",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-macos.zip.sha256",
-          "size": 21829870
+          "filename": "ruum-0.2.10-x86_64-macos.zip",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-macos.zip",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-macos.zip.sha256",
+          "size": 35698060
         }
       ],
       "linux": [
@@ -73,73 +73,73 @@
           "arch": "aarch64",
           "format": ".deb",
           "label": "Debian / Ubuntu (.deb)",
-          "filename": "ruum-0.2.4-aarch64-linux.deb",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-linux.deb",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-linux.deb.sha256",
-          "size": 30348890
+          "filename": "ruum-0.2.10-aarch64-linux.deb",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-linux.deb",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-linux.deb.sha256",
+          "size": 44227960
         },
         {
           "arch": "aarch64",
           "format": ".rpm",
           "label": "Fedora / RHEL (.rpm)",
-          "filename": "ruum-0.2.4-aarch64-linux.rpm",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-linux.rpm",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-linux.rpm.sha256",
-          "size": 30942259
+          "filename": "ruum-0.2.10-aarch64-linux.rpm",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-linux.rpm",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-linux.rpm.sha256",
+          "size": 45122378
         },
         {
           "arch": "aarch64",
           "format": ".tar.gz",
           "label": "Portable Tarball (.tar.gz)",
-          "filename": "ruum-0.2.4-aarch64-linux.tar.gz",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-linux.tar.gz",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-linux.tar.gz.sha256",
-          "size": 29318303
+          "filename": "ruum-0.2.10-aarch64-linux.tar.gz",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-linux.tar.gz",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-linux.tar.gz.sha256",
+          "size": 42733512
         },
         {
           "arch": "aarch64",
           "format": "AppImage",
           "label": "AppImage",
-          "filename": "ruum-0.2.4-aarch64.AppImage",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64.AppImage",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64.AppImage.sha256",
-          "size": 27789832
+          "filename": "ruum-0.2.10-aarch64.AppImage",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64.AppImage",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64.AppImage.sha256",
+          "size": 40012296
         },
         {
           "arch": "x86_64",
           "format": ".deb",
           "label": "Debian / Ubuntu (.deb)",
-          "filename": "ruum-0.2.4-x86_64-linux.deb",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-linux.deb",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-linux.deb.sha256",
-          "size": 32229344
+          "filename": "ruum-0.2.10-x86_64-linux.deb",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-linux.deb",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-linux.deb.sha256",
+          "size": 46810786
         },
         {
           "arch": "x86_64",
           "format": ".rpm",
           "label": "Fedora / RHEL (.rpm)",
-          "filename": "ruum-0.2.4-x86_64-linux.rpm",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-linux.rpm",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-linux.rpm.sha256",
-          "size": 33127637
+          "filename": "ruum-0.2.10-x86_64-linux.rpm",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-linux.rpm",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-linux.rpm.sha256",
+          "size": 48142194
         },
         {
           "arch": "x86_64",
           "format": ".tar.gz",
           "label": "Portable Tarball (.tar.gz)",
-          "filename": "ruum-0.2.4-x86_64-linux.tar.gz",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-linux.tar.gz",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-linux.tar.gz.sha256",
-          "size": 31668077
+          "filename": "ruum-0.2.10-x86_64-linux.tar.gz",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-linux.tar.gz",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-linux.tar.gz.sha256",
+          "size": 46051797
         },
         {
           "arch": "x86_64",
           "format": "AppImage",
           "label": "AppImage",
-          "filename": "ruum-0.2.4-x86_64.AppImage",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64.AppImage",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64.AppImage.sha256",
-          "size": 29874680
+          "filename": "ruum-0.2.10-x86_64.AppImage",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64.AppImage",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64.AppImage.sha256",
+          "size": 42879480
         }
       ],
       "windows": [
@@ -147,122 +147,122 @@
           "arch": "aarch64",
           "format": "-setup.exe",
           "label": "Installer Wizard (.exe)",
-          "filename": "ruum-0.2.4-aarch64-windows-setup.exe",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-windows-setup.exe",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-windows-setup.exe.sha256",
-          "size": 15769066
+          "filename": "ruum-0.2.10-aarch64-windows-setup.exe",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-windows-setup.exe",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-windows-setup.exe.sha256",
+          "size": 24086696
         },
         {
           "arch": "aarch64",
           "format": ".msi",
           "label": "MSI Package (.msi)",
-          "filename": "ruum-0.2.4-aarch64-windows.msi",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-windows.msi",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-windows.msi.sha256",
-          "size": 17002496
+          "filename": "ruum-0.2.10-aarch64-windows.msi",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-windows.msi",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-windows.msi.sha256",
+          "size": 28311552
         },
         {
           "arch": "aarch64",
           "format": ".zip",
           "label": "Portable ZIP (.zip)",
-          "filename": "ruum-0.2.4-aarch64-windows.zip",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-windows.zip",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-aarch64-windows.zip.sha256",
-          "size": 21521185
+          "filename": "ruum-0.2.10-aarch64-windows.zip",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-windows.zip",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-aarch64-windows.zip.sha256",
+          "size": 36182061
         },
         {
           "arch": "x86_64",
           "format": "-setup.exe",
           "label": "Installer Wizard (.exe)",
-          "filename": "ruum-0.2.4-x86_64-windows-setup.exe",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-windows-setup.exe",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-windows-setup.exe.sha256",
-          "size": 17114612
+          "filename": "ruum-0.2.10-x86_64-windows-setup.exe",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-windows-setup.exe",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-windows-setup.exe.sha256",
+          "size": 26768148
         },
         {
           "arch": "x86_64",
           "format": ".msi",
           "label": "MSI Package (.msi)",
-          "filename": "ruum-0.2.4-x86_64-windows.msi",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-windows.msi",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-windows.msi.sha256",
-          "size": 18771968
+          "filename": "ruum-0.2.10-x86_64-windows.msi",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-windows.msi",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-windows.msi.sha256",
+          "size": 31436800
         },
         {
           "arch": "x86_64",
           "format": ".zip",
           "label": "Portable ZIP (.zip)",
-          "filename": "ruum-0.2.4-x86_64-windows.zip",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-windows.zip",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4/ruum-0.2.4-x86_64-windows.zip.sha256",
-          "size": 22918081
+          "filename": "ruum-0.2.10-x86_64-windows.zip",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-windows.zip",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.10/ruum-0.2.10-x86_64-windows.zip.sha256",
+          "size": 38758541
         }
       ]
     }
   },
   "beta": {
-    "tag": "v0.2.4-beta.3",
-    "name": "ruum 0.2.4-beta.3",
-    "publishedAt": "2026-11-24T11:33:13Z",
+    "tag": "v0.2.5-beta.3",
+    "name": "ruum 0.2.5-beta.3",
+    "publishedAt": "2026-11-27T03:18:45Z",
     "prerelease": true,
-    "htmlUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.4-beta.3",
-    "sha256sumsUrl": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/SHA256SUMS",
-    "homebrewCaskUrl": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum.rb",
+    "htmlUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.5-beta.3",
+    "sha256sumsUrl": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/SHA256SUMS",
+    "homebrewCaskUrl": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum.rb",
     "downloads": {
       "macos": [
         {
           "arch": "aarch64",
           "format": ".dmg",
           "label": "Disk Image (.dmg)",
-          "filename": "ruum-0.2.4-beta.3-aarch64-macos.dmg",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-macos.dmg",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-macos.dmg.sha256",
-          "size": 22331870
+          "filename": "ruum-0.2.5-beta.3-aarch64-macos.dmg",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-macos.dmg",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-macos.dmg.sha256",
+          "size": 22365038
         },
         {
           "arch": "aarch64",
           "format": ".pkg",
           "label": "Installer (.pkg)",
-          "filename": "ruum-0.2.4-beta.3-aarch64-macos.pkg",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-macos.pkg",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-macos.pkg.sha256",
-          "size": 20069028
+          "filename": "ruum-0.2.5-beta.3-aarch64-macos.pkg",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-macos.pkg",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-macos.pkg.sha256",
+          "size": 20886737
         },
         {
           "arch": "aarch64",
           "format": ".zip",
           "label": "App Archive (.zip)",
-          "filename": "ruum-0.2.4-beta.3-aarch64-macos.zip",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-macos.zip",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-macos.zip.sha256",
-          "size": 20067864
+          "filename": "ruum-0.2.5-beta.3-aarch64-macos.zip",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-macos.zip",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-macos.zip.sha256",
+          "size": 20884869
         },
         {
           "arch": "x86_64",
           "format": ".dmg",
           "label": "Disk Image (.dmg)",
-          "filename": "ruum-0.2.4-beta.3-x86_64-macos.dmg",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-macos.dmg",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-macos.dmg.sha256",
-          "size": 23681113
+          "filename": "ruum-0.2.5-beta.3-x86_64-macos.dmg",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-macos.dmg",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-macos.dmg.sha256",
+          "size": 25554175
         },
         {
           "arch": "x86_64",
           "format": ".pkg",
           "label": "Installer (.pkg)",
-          "filename": "ruum-0.2.4-beta.3-x86_64-macos.pkg",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-macos.pkg",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-macos.pkg.sha256",
-          "size": 21833435
+          "filename": "ruum-0.2.5-beta.3-x86_64-macos.pkg",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-macos.pkg",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-macos.pkg.sha256",
+          "size": 22683381
         },
         {
           "arch": "x86_64",
           "format": ".zip",
           "label": "App Archive (.zip)",
-          "filename": "ruum-0.2.4-beta.3-x86_64-macos.zip",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-macos.zip",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-macos.zip.sha256",
-          "size": 21830420
+          "filename": "ruum-0.2.5-beta.3-x86_64-macos.zip",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-macos.zip",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-macos.zip.sha256",
+          "size": 22682208
         }
       ],
       "linux": [
@@ -270,73 +270,73 @@
           "arch": "aarch64",
           "format": ".deb",
           "label": "Debian / Ubuntu (.deb)",
-          "filename": "ruum-0.2.4-beta.3-aarch64-linux.deb",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-linux.deb",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-linux.deb.sha256",
-          "size": 30345138
+          "filename": "ruum-0.2.5-beta.3-aarch64-linux.deb",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-linux.deb",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-linux.deb.sha256",
+          "size": 31211534
         },
         {
           "arch": "aarch64",
           "format": ".rpm",
           "label": "Fedora / RHEL (.rpm)",
-          "filename": "ruum-0.2.4-beta.3-aarch64-linux.rpm",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-linux.rpm",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-linux.rpm.sha256",
-          "size": 30910122
+          "filename": "ruum-0.2.5-beta.3-aarch64-linux.rpm",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-linux.rpm",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-linux.rpm.sha256",
+          "size": 31829506
         },
         {
           "arch": "aarch64",
           "format": ".tar.gz",
           "label": "Portable Tarball (.tar.gz)",
-          "filename": "ruum-0.2.4-beta.3-aarch64-linux.tar.gz",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-linux.tar.gz",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-linux.tar.gz.sha256",
-          "size": 29318891
+          "filename": "ruum-0.2.5-beta.3-aarch64-linux.tar.gz",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-linux.tar.gz",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-linux.tar.gz.sha256",
+          "size": 30156149
         },
         {
           "arch": "aarch64",
           "format": "AppImage",
           "label": "AppImage",
-          "filename": "ruum-0.2.4-beta.3-aarch64.AppImage",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64.AppImage",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64.AppImage.sha256",
-          "size": 27773448
+          "filename": "ruum-0.2.5-beta.3-aarch64.AppImage",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64.AppImage",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64.AppImage.sha256",
+          "size": 28572168
         },
         {
           "arch": "x86_64",
           "format": ".deb",
           "label": "Debian / Ubuntu (.deb)",
-          "filename": "ruum-0.2.4-beta.3-x86_64-linux.deb",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-linux.deb",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-linux.deb.sha256",
-          "size": 32227652
+          "filename": "ruum-0.2.5-beta.3-x86_64-linux.deb",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-linux.deb",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-linux.deb.sha256",
+          "size": 33105990
         },
         {
           "arch": "x86_64",
           "format": ".rpm",
           "label": "Fedora / RHEL (.rpm)",
-          "filename": "ruum-0.2.4-beta.3-x86_64-linux.rpm",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-linux.rpm",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-linux.rpm.sha256",
-          "size": 33141722
+          "filename": "ruum-0.2.5-beta.3-x86_64-linux.rpm",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-linux.rpm",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-linux.rpm.sha256",
+          "size": 34032855
         },
         {
           "arch": "x86_64",
           "format": ".tar.gz",
           "label": "Portable Tarball (.tar.gz)",
-          "filename": "ruum-0.2.4-beta.3-x86_64-linux.tar.gz",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-linux.tar.gz",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-linux.tar.gz.sha256",
-          "size": 31670874
+          "filename": "ruum-0.2.5-beta.3-x86_64-linux.tar.gz",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-linux.tar.gz",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-linux.tar.gz.sha256",
+          "size": 32536791
         },
         {
           "arch": "x86_64",
           "format": "AppImage",
           "label": "AppImage",
-          "filename": "ruum-0.2.4-beta.3-x86_64.AppImage",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64.AppImage",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64.AppImage.sha256",
-          "size": 29874680
+          "filename": "ruum-0.2.5-beta.3-x86_64.AppImage",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64.AppImage",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64.AppImage.sha256",
+          "size": 30665208
         }
       ],
       "windows": [
@@ -344,60 +344,211 @@
           "arch": "aarch64",
           "format": "-setup.exe",
           "label": "Installer Wizard (.exe)",
-          "filename": "ruum-0.2.4-beta.3-aarch64-windows-setup.exe",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-windows-setup.exe",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-windows-setup.exe.sha256",
-          "size": 15769242
+          "filename": "ruum-0.2.5-beta.3-aarch64-windows-setup.exe",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-windows-setup.exe",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-windows-setup.exe.sha256",
+          "size": 16369954
         },
         {
           "arch": "aarch64",
           "format": ".msi",
           "label": "MSI Package (.msi)",
-          "filename": "ruum-0.2.4-beta.3-aarch64-windows.msi",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-windows.msi",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-windows.msi.sha256",
-          "size": 17006592
+          "filename": "ruum-0.2.5-beta.3-aarch64-windows.msi",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-windows.msi",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-windows.msi.sha256",
+          "size": 17739776
         },
         {
           "arch": "aarch64",
           "format": ".zip",
           "label": "Portable ZIP (.zip)",
-          "filename": "ruum-0.2.4-beta.3-aarch64-windows.zip",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-windows.zip",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-aarch64-windows.zip.sha256",
-          "size": 21520888
+          "filename": "ruum-0.2.5-beta.3-aarch64-windows.zip",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-windows.zip",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-aarch64-windows.zip.sha256",
+          "size": 22463136
         },
         {
           "arch": "x86_64",
           "format": "-setup.exe",
           "label": "Installer Wizard (.exe)",
-          "filename": "ruum-0.2.4-beta.3-x86_64-windows-setup.exe",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-windows-setup.exe",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-windows-setup.exe.sha256",
-          "size": 17114656
+          "filename": "ruum-0.2.5-beta.3-x86_64-windows-setup.exe",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-windows-setup.exe",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-windows-setup.exe.sha256",
+          "size": 17779012
         },
         {
           "arch": "x86_64",
           "format": ".msi",
           "label": "MSI Package (.msi)",
-          "filename": "ruum-0.2.4-beta.3-x86_64-windows.msi",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-windows.msi",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-windows.msi.sha256",
-          "size": 18776064
+          "filename": "ruum-0.2.5-beta.3-x86_64-windows.msi",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-windows.msi",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-windows.msi.sha256",
+          "size": 19591168
         },
         {
           "arch": "x86_64",
           "format": ".zip",
           "label": "Portable ZIP (.zip)",
-          "filename": "ruum-0.2.4-beta.3-x86_64-windows.zip",
-          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-windows.zip",
-          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.4-beta.3/ruum-0.2.4-beta.3-x86_64-windows.zip.sha256",
-          "size": 22917768
+          "filename": "ruum-0.2.5-beta.3-x86_64-windows.zip",
+          "url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-windows.zip",
+          "sha256Url": "https://github.com/JsonLee12138/Ruum/releases/download/v0.2.5-beta.3/ruum-0.2.5-beta.3-x86_64-windows.zip.sha256",
+          "size": 23937840
         }
       ]
     }
   },
   "changelog": [
+    {
+      "version": "0.2.10",
+      "tag": "v0.2.10",
+      "date": "2026-12-16",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.10",
+      "sections": {
+        "features": [
+          "Add **ACP Agents** and expanded **Local CLI** AI providers in **Settings › AI** and `ruum config ai set` (including Claude Code, Codex, Gemini, Kimi, Qwen, Trae, WorkBuddy/CodeBuddy, OpenCode, Cursor, Copilot, Pi, and custom commands), with automatic local installation detection that surfaces only installed usable tools, plus configurable ACP session modes (`One-Shot` / `Persistent`).",
+          "Add **Gemini** API protocol support alongside OpenAI and Anthropic in Direct API settings and `ruum config ai set --api-protocol gemini`, and add an optional standalone **Sync Ruum MCP** action for local ACP/CLI tools."
+        ],
+        "fixes": [
+          "Fix floating toast notifications and update banners overflowing horizontally or clipping close/action buttons when displaying long messages.",
+          "Improve local CLI and ACP binary discovery in GUI launches (inheriting login-shell `PATH` and sibling tool paths) and harden connection testing and model discovery across local tools."
+        ],
+        "improvements": []
+      }
+    },
+    {
+      "version": "0.2.9",
+      "tag": "v0.2.9",
+      "date": "2026-12-11",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.9",
+      "sections": {
+        "features": [
+          "Clean developer and package-manager caches (`pnpm`, `uv`, `npm`, `pip`, `go`, and `bun`) using their native cleanup commands first—both in local Review/AI confirmations and generated remote SSH scripts—with inline command badges, Trash-mode confirmation prompts, accurate reclaimed-space accounting, and automatic fallback when a CLI is unavailable or fails.",
+          "Add live three-state theme switching (**System** / **Light** / **Dark**) with instant hot-switching across the app, Settings, and CLI.",
+          "Add inline Explore search/filter (`Cmd+F` / `Ctrl+F` with CJK IME support) and direct mouse-click controls across Explore actions, selection reveal, zoom reset, and help overlays."
+        ],
+        "fixes": [
+          "Protect tool-home directories (`PNPM_HOME`, `~/.cargo`, `~/.bun`) from accidental whole-directory deletion so only their safe cache subdirectories (`pnpm/store`, `.cargo/registry/{cache,src}`, `.cargo/git/{db,checkouts}`, `.bun/install/cache`) are suggested or removed, preventing `pnpm` and other toolchains from breaking during cleanup.",
+          "Improve read-only `go/pkg/mod` fallback removal on Unix and keep Linux/Windows apps resident in the system tray when close-to-background is enabled, while syncing tray-triggered AI analysis progress with the main window."
+        ],
+        "improvements": []
+      }
+    },
+    {
+      "version": "0.2.8",
+      "tag": "v0.2.8",
+      "date": "2026-12-04",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.8",
+      "sections": {
+        "features": [
+          "Extract the tri-platform signed self-update engine into the reusable `r-updater` crate and update worker core with opt-in Beta semantics that automatically graduate Beta users to newer stable releases.",
+          "Add optional, privacy-redacted Sentry telemetry routed through the `ruum-server` `/v1/sentry-tunnel` endpoint (disabled by default unless `RUUM_SENTRY_DSN` is provided, with mandatory path/credential scrubbing and noise filtering for cancelled/401/402 errors)."
+        ],
+        "fixes": [
+          "Fix DirectApi AI analysis failing with `no valid JSON object found in AI output: {` by repairing unescaped Windows backslashes, handling partial/truncated JSON and `MaxTokens` finish reasons cleanly, surfacing flattened parse diagnostics, and avoiding redundant local tool loops when reusing an existing scan tree."
+        ],
+        "improvements": []
+      }
+    },
+    {
+      "version": "0.2.7",
+      "tag": "v0.2.7",
+      "date": "2026-12-03",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.7",
+      "sections": {
+        "features": [],
+        "fixes": [
+          "Fix duplicate OS keychain authorization prompts by pre-authorizing saved credentials once when the main window opens (keeping background and login-autostart launches silent) and coalescing concurrent credential access across AI, SSH, and background monitoring.",
+          "Prevent duplicate AI analysis runs by disabling the Explore, Remote SSH, and system tray analysis triggers while an analysis is already in progress.",
+          "Keep Ruum Cloud trial quota, model availability, and upgrade status up to date automatically after each AI analysis or entitlement change, and avoid falsely blocking analysis when cached trial or paid access is still available."
+        ],
+        "improvements": []
+      }
+    },
+    {
+      "version": "0.2.6",
+      "tag": "v0.2.6",
+      "date": "2026-12-02",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.6",
+      "sections": {
+        "features": [
+          "Align AI cleanup analysis with the Explore view's categories, reclaimable items, and Worth-a-Look highlights, prioritizing safe build caches, installer packages, and stale temporary files while preserving personal documents and source code.",
+          "Reuse recent local disk scans during AI analysis to eliminate duplicate full-disk scans and speed up repeated runs.",
+          "Improve AI streaming stability and surface diagnostic trace IDs when a Ruum Cloud stream ends unexpectedly."
+        ],
+        "fixes": [
+          "Fix AI analysis occasionally missing obvious cleanup candidates (such as installers in `Downloads` or nested build outputs) or proposing generic parent directories instead of targeted disposable artifacts.",
+          "Fix custom Windows `.cmd`/`.bat` AI CLI commands failing when long analysis prompts exceed `cmd.exe`'s command-line length limit."
+        ],
+        "improvements": []
+      }
+    },
+    {
+      "version": "0.2.5",
+      "tag": "v0.2.5",
+      "date": "2026-11-27",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.5",
+      "sections": {
+        "features": [
+          "Add **Ruum Cloud** AI provider with QR-code sign-in, model selection, and guided setup.",
+          "Add live AI analysis progress stages, cancellable analysis, and cached scan reuse for faster repeated inspections.",
+          "Add a **Run in Terminal** action alongside **Copy Command** in the software update modal (with automatic clipboard fallback when no terminal emulator is found), and support Beta-channel Linux upgrade commands across Arch/Omarchy, Debian/Ubuntu, Fedora/RHEL, and tarball installs."
+        ],
+        "fixes": [
+          "Unify disk-space monitoring with General background and login-autostart settings, remove the redundant Watchdog enable/disable toggle, and show the active tray or foreground monitoring status on the Watchdog page.",
+          "Fix model speed-test click propagation in AI settings and improve Windows long-path `node_modules` removal reliability."
+        ],
+        "improvements": []
+      }
+    },
+    {
+      "version": "0.2.5-beta.3",
+      "tag": "v0.2.5-beta.3",
+      "date": "2026-11-27",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.5-beta.3",
+      "sections": {
+        "features": [
+          "**app,core,updater:** Add a **Run in Terminal** action alongside **Copy Command** in the update modal (with automatic clipboard fallback when no terminal emulator is found), powered by tri-platform `TerminalAdapter::launch_run_command` with AppImage env scrubbing and `0o700` self-cleaning launcher scripts.",
+          "**core,updater:** Make Linux upgrade command generation and asset selection Beta-aware across Arch/Omarchy (`yay` on stable, `install.sh --channel beta` on beta), Debian/Ubuntu (`.deb` SHA-256 verified install), Fedora/RHEL (`.rpm` SHA-256 verified install), and non-writable `/usr/local` tarball installs."
+        ],
+        "fixes": [],
+        "improvements": []
+      }
+    },
+    {
+      "version": "0.2.5-beta.2",
+      "tag": "v0.2.5-beta.2",
+      "date": "2026-11-26",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.5-beta.2",
+      "sections": {
+        "features": [],
+        "fixes": [],
+        "improvements": [
+          "Prepare release `0.2.5-beta.2`."
+        ]
+      }
+    },
+    {
+      "version": "0.2.5-beta.1",
+      "tag": "v0.2.5-beta.1",
+      "date": "2026-11-25",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/JsonLee12138/Ruum/releases/tag/v0.2.5-beta.1",
+      "sections": {
+        "features": [],
+        "fixes": [],
+        "improvements": [
+          "Prepare release `0.2.5-beta.1`."
+        ]
+      }
+    },
     {
       "version": "0.2.4",
       "tag": "v0.2.4",
