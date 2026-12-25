@@ -1,53 +1,25 @@
 import { useState } from "react";
-import { Check, Copy, ShieldCheck, Lock } from "lucide-react";
-import type { SiteCopy } from "../i18n";
+import { Check, Copy, Lock, ShieldCheck } from "lucide-react";
+import type { McpToolName, SiteCopy } from "../i18n/types";
 
 interface McpShowcaseProps {
   copy: SiteCopy["capabilities"]["aiMcp"];
 }
 
-interface McpToolRow {
-  name: string;
-  scope: string;
-  guard: string;
+interface McpToolMeta {
+  name: McpToolName;
   mutating?: boolean;
 }
 
-const MCP_TOOLS: McpToolRow[] = [
-  { name: "list_volumes", scope: "Local / SSH", guard: "Read-only mount probe; zero file walk" },
-  { name: "scan_directory", scope: "Local / SSH", guard: "Read-only scan; cached in session" },
-  {
-    name: "inspect_subtree",
-    scope: "Local / SSH",
-    guard: "Read-only tree lookup & substring search",
-  },
-  {
-    name: "find_reclaimable",
-    scope: "Local / SSH",
-    guard: "Heuristics: caches, build dirs, stale worktrees",
-  },
-  {
-    name: "check_git_safety",
-    scope: "Local only",
-    guard: "Hook-free Git status; rejects ssh_host",
-  },
-  {
-    name: "plan_removal",
-    scope: "Local / SSH",
-    guard: "Dry-run against safety guards; never deletes",
-  },
-  {
-    name: "trash_paths",
-    scope: "Local / SSH",
-    guard: "GUI Confirm Cleanup checkbox approval required",
-    mutating: true,
-  },
-  {
-    name: "delete_permanently",
-    scope: "Local only",
-    guard: "GUI approval + OS native auth (Touch ID)",
-    mutating: true,
-  },
+const MCP_TOOLS: readonly McpToolMeta[] = [
+  { name: "list_volumes" },
+  { name: "scan_directory" },
+  { name: "inspect_subtree" },
+  { name: "find_reclaimable" },
+  { name: "check_git_safety" },
+  { name: "plan_removal" },
+  { name: "trash_paths", mutating: true },
+  { name: "delete_permanently", mutating: true },
 ];
 
 const STANDARD_JSON = `{
@@ -127,11 +99,11 @@ export default function McpShowcase({ copy }: McpShowcaseProps) {
           <code>{snippet}</code>
         </pre>
 
-        <div className="border-t border-hairline px-3 py-2 flex items-center justify-between text-[11px] font-mono text-ink-muted bg-surface/60">
-          <span>Headless stdio MCP · zero GUI startup</span>
-          <span className="inline-flex items-center gap-1 text-amber">
+        <div className="border-t border-hairline px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-mono text-ink-muted bg-surface/60">
+          <span>{copy.footerSpec}</span>
+          <span className="inline-flex items-center gap-1 text-amber shrink-0">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Human-gated
+            {copy.humanGatedBadge}
           </span>
         </div>
       </div>
@@ -156,6 +128,7 @@ export default function McpShowcase({ copy }: McpShowcaseProps) {
             </thead>
             <tbody>
               {MCP_TOOLS.map((tool) => {
+                const toolCopy = copy.tools[tool.name];
                 const disabledInReadOnly = readOnly && tool.mutating;
                 return (
                   <tr
@@ -178,9 +151,11 @@ export default function McpShowcase({ copy }: McpShowcaseProps) {
                       </span>
                     </td>
                     <td className="py-1.5 px-2.5 font-mono text-[11px] text-ink-secondary whitespace-nowrap">
-                      {tool.scope}
+                      {toolCopy.scope}
                     </td>
-                    <td className="py-1.5 px-3 text-[11.5px] text-ink-secondary">{tool.guard}</td>
+                    <td className="py-1.5 px-3 text-[11.5px] text-ink-secondary">
+                      {toolCopy.guard}
+                    </td>
                   </tr>
                 );
               })}

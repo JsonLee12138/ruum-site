@@ -1,0 +1,189 @@
+---
+import { getCopy, localePath, type Locale } from '../i18n';
+import { getLegalDoc, type LegalDocKey } from '../i18n/legal';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  locale: Locale;
+  docKey: LegalDocKey;
+}
+
+const { locale, docKey } = Astro.props;
+const copy = getCopy(locale);
+const doc = getLegalDoc(locale, docKey);
+
+const relatedItems = [
+  { key: 'pricing' as const, label: copy.nav.pricing, href: localePath(locale, 'pricing') },
+  { key: 'terms' as const, label: copy.footer.links.terms, href: localePath(locale, 'terms') },
+  { key: 'privacy' as const, label: copy.footer.links.privacy, href: localePath(locale, 'privacy') },
+  { key: 'refund' as const, label: copy.footer.links.refund, href: localePath(locale, 'refund') },
+].filter((item) => item.key !== docKey);
+---
+
+<BaseLayout
+  locale={locale}
+  title={doc.metaTitle}
+  description={doc.metaDescription}
+  subpath={docKey}
+>
+  <Header locale={locale} subpath={docKey} />
+
+  <main class="drafting-grid min-h-[75vh]">
+    <div class="mx-auto max-w-[1040px] px-4 py-12 sm:px-6 sm:py-16 space-y-8">
+      <!-- Page header -->
+      <header class="max-w-[780px] space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-mono text-amber">{doc.eyebrow}</span>
+          <span class="badge-mono tabular-nums">
+            {doc.effectiveLabel}: {doc.effectiveDate}
+          </span>
+        </div>
+        <h1 class="text-[32px] sm:text-[44px] font-bold tracking-[-0.025em] leading-[1.1] text-ink m-0">
+          {doc.title}
+        </h1>
+        <p class="text-[15px] sm:text-[16px] leading-relaxed text-ink-secondary m-0">
+          {doc.summary}
+        </p>
+      </header>
+
+      <!-- Operator / policy summary facts -->
+      <div class="grid gap-px bg-hairline border border-hairline sm:grid-cols-2 lg:grid-cols-4">
+        {
+          doc.facts.map((fact) => (
+            <div class="bg-surface px-4 py-3.5 space-y-1">
+              <div class="font-mono text-[10.5px] uppercase tracking-wider text-ink-muted">
+                {fact.label}
+              </div>
+              {fact.href ? (
+                <a
+                  href={fact.href}
+                  target={fact.href.startsWith('http') ? '_blank' : undefined}
+                  rel={fact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  class="block text-[13px] font-medium text-ink hover:text-amber no-underline break-all"
+                >
+                  {fact.value}
+                </a>
+              ) : (
+                <div class="text-[13px] font-medium text-ink break-words">{fact.value}</div>
+              )}
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Callout banner -->
+      {
+        doc.callout && (
+          <aside class="slab border-strong bg-inset/60 p-5 sm:p-6 space-y-2">
+            <h2 class="text-[15px] font-semibold text-ink m-0 flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-amber shrink-0" aria-hidden="true" />
+              <span>{doc.callout.title}</span>
+            </h2>
+            <p class="text-[14px] leading-relaxed text-ink-secondary m-0">{doc.callout.body}</p>
+            {doc.callout.links && doc.callout.links.length > 0 && (
+              <div class="flex flex-wrap gap-3 pt-1">
+                {doc.callout.links.map((link) => (
+                  <a
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    class="font-mono text-[12px] font-medium text-amber hover:underline no-underline"
+                  >
+                    {link.label}{link.external ? ' ↗' : ''}
+                  </a>
+                ))}
+              </div>
+            )}
+          </aside>
+        )
+      }
+
+      <!-- Main two-column legal body -->
+      <div class="grid gap-8 lg:grid-cols-[220px_1fr] lg:items-start">
+        <nav aria-label={doc.tocTitle} class="slab p-4 lg:sticky lg:top-20 space-y-2.5">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            {doc.tocTitle}
+          </div>
+          <ol class="m-0 list-none p-0 space-y-1.5 text-[12.5px]">
+            {
+              doc.sections.map((section) => (
+                <li>
+                  <a
+                    href={`#${section.id}`}
+                    class="block text-ink-secondary hover:text-amber no-underline transition-colors leading-snug"
+                  >
+                    {section.heading}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+
+        <article class="slab divide-y divide-hairline">
+          {
+            doc.sections.map((section) => (
+              <section id={section.id} class="scroll-mt-20 p-5 sm:p-7 space-y-3.5">
+                <h2 class="text-[19px] sm:text-[21px] font-bold tracking-[-0.015em] text-ink m-0">
+                  {section.heading}
+                </h2>
+                {section.paragraphs.map((para) => (
+                  <p class="text-[14.5px] leading-[1.7] text-ink-secondary m-0">{para}</p>
+                ))}
+                {section.bullets && section.bullets.length > 0 && (
+                  <ul class="m-0 list-none p-0 space-y-2 pt-1 text-[14px] leading-[1.65] text-ink-secondary">
+                    {section.bullets.map((bullet) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-amber" aria-hidden="true" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {section.links && section.links.length > 0 && (
+                  <div class="flex flex-wrap gap-3 pt-1">
+                    {section.links.map((link) => (
+                      <a
+                        href={link.href}
+                        target={link.external ? '_blank' : undefined}
+                        rel={link.external ? 'noopener noreferrer' : undefined}
+                        class="inline-flex items-center gap-1 rounded-[2px] border border-hairline bg-canvas px-2.5 py-1 font-mono text-[12px] text-ink hover:border-strong hover:text-amber no-underline transition-colors"
+                      >
+                        <span>{link.label}</span>
+                        {link.external && <span aria-hidden="true">↗</span>}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </section>
+            ))
+          }
+        </article>
+      </div>
+
+      <!-- Cross links -->
+      <section class="space-y-3 pt-2">
+        <h2 class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-ink-muted m-0">
+          {doc.relatedLinksHeading}
+        </h2>
+        <div class="grid gap-3 sm:grid-cols-3">
+          {
+            relatedItems.map((item) => (
+              <a
+                href={item.href}
+                class="slab px-4 py-3 text-[13.5px] font-medium text-ink no-underline hover:border-strong hover:text-amber transition-colors flex items-center justify-between"
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer locale={locale} subpath={docKey} />
+</BaseLayout>

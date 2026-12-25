@@ -18,6 +18,21 @@ export interface PillarCardCopy {
   bullets: string[];
 }
 
+export type McpToolName =
+  | "list_volumes"
+  | "scan_directory"
+  | "inspect_subtree"
+  | "find_reclaimable"
+  | "check_git_safety"
+  | "plan_removal"
+  | "trash_paths"
+  | "delete_permanently";
+
+export interface McpToolCopy {
+  scope: string;
+  guard: string;
+}
+
 export interface SiteCopy {
   locale: Locale;
   localeLabel: string;
@@ -39,9 +54,9 @@ export interface SiteCopy {
     home: string;
     capabilities: string;
     safety: string;
+    pricing: string;
     download: string;
     changelog: string;
-    support: string;
     installCta: string;
     themeToDark: string;
     themeToLight: string;
@@ -191,6 +206,9 @@ export interface SiteCopy {
       toolCol: string;
       scopeCol: string;
       guardCol: string;
+      footerSpec: string;
+      humanGatedBadge: string;
+      tools: Record<McpToolName, McpToolCopy>;
     };
     ssh: PillarCardCopy & {
       pipelineSteps: { step: string; title: string; detail: string }[];
@@ -202,6 +220,7 @@ export interface SiteCopy {
     visual: PillarCardCopy & {
       legendTitle: string;
       hatchCaption: string;
+      categoryCountLabel: string;
       categories: string[];
     };
   };
@@ -217,18 +236,11 @@ export interface SiteCopy {
     subtitle: string;
     downloadPageBtn: string;
     changelogBtn: string;
-  };
-  support: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    kofiCta: string;
-    kofiNote: string;
-    wechatTrigger: string;
-    wechatModalTitle: string;
-    wechatHint: string;
-    wechatAlt: string;
-    closeLabel: string;
+    freeSummaryBadge: string;
+    freeSummaryBody: string;
+    cloudSummaryBadge: string;
+    cloudSummaryBody: string;
+    pricingLinkLabel: string;
   };
   downloadPage: {
     eyebrow: string;
@@ -288,18 +300,23 @@ export interface SiteCopy {
     etymologyTitle: string;
     etymologyBody: string;
     license: string;
+    morNotice: string;
     groups: {
       product: string;
       community: string;
+      legal: string;
       contact: string;
     };
     links: {
       github: string;
       releases: string;
       issues: string;
+      pricing: string;
       download: string;
       changelog: string;
-      support: string;
+      terms: string;
+      privacy: string;
+      refund: string;
       email: string;
       discord: string;
     };

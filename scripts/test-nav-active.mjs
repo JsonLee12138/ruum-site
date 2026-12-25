@@ -69,8 +69,14 @@ test("Header.astro wires desktop & drawer anchor nav keys and mobile page active
   assert.match(headerSrc, /data-nav-key="safety"/);
   assert.match(headerSrc, /data-nav-variant="desktop"/);
   assert.match(headerSrc, /data-nav-variant="drawer"/);
+  assert.match(headerSrc, /subpath === 'pricing' \? 'text-amber font-semibold' : 'text-ink'/);
   assert.match(headerSrc, /subpath === 'download' \? 'text-amber font-semibold' : 'text-ink'/);
   assert.match(headerSrc, /subpath === 'changelog' \? 'text-amber font-semibold' : 'text-ink'/);
+  assert.equal(
+    headerSrc.includes("TipMugButton"),
+    false,
+    "Header.astro must not import TipMugButton",
+  );
   assert.match(headerSrc, /resolveHomeNavKey/);
   assert.match(headerSrc, /parseHomeNavHash/);
 });

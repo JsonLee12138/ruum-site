@@ -1,3 +1,4 @@
+import { LEGAL_OPERATOR_NAME } from "./legal/constants.ts";
 import type { SiteCopy } from "./types";
 
 export const ko: SiteCopy = {
@@ -5,11 +6,10 @@ export const ko: SiteCopy = {
   localeLabel: "한국어",
   htmlLang: "ko",
   meta: {
-    homeTitle:
-      "Ruum — 무료 오픈소스 디스크 용량 분석 및 AI 디스크 정리 도구 (Mac · Windows · Linux)",
+    homeTitle: "Ruum — 오픈소스 디스크 용량 분석 및 AI 디스크 정리 도구 (Mac · Windows · Linux)",
     homeDescription:
-      "Ruum은 macOS, Windows(고속 NTFS MFT 스캔), Linux를 지원하는 무료 오픈소스 트리맵 디스크 용량 분석 및 AI 디스크 정리 도구입니다. 대용량 파일, 개발 캐시, Docker, 원격 SSH 서버를 시각화하고 내장 MCP로 안전하게 정리하세요.",
-    downloadTitle: "Ruum 다운로드 — macOS · Windows · Linux 무료 디스크 용량 분석 및 정리 도구",
+      "Ruum은 macOS, Windows(고속 NTFS MFT 스캔), Linux를 지원하는 오픈소스 트리맵 디스크 용량 분석 및 AI 디스크 정리 도구(GPL-3.0-only)입니다. 대용량 파일, 개발 캐시, Docker, 원격 SSH 서버를 시각화하고 내장 MCP와 선택형 Ruum Cloud AI로 안전하게 정리하세요.",
+    downloadTitle: "Ruum 다운로드 — macOS · Windows · Linux 오픈소스 디스크 분석 도구",
     downloadDescription:
       "SHA-256 체크섬 및 Sigstore 빌드 증명이 포함된 macOS(Apple Silicon/Intel), Windows, Linux용 Ruum 데스크톱 설치 파일과 헤드리스 CLI를 무료로 다운로드하세요.",
     changelogTitle: "Ruum 변경 로그 — 크로스 플랫폼 디스크 용량 분석 및 AI 정리 릴리스 기록",
@@ -17,16 +17,15 @@ export const ko: SiteCopy = {
       "macOS, Windows, Linux용 디스크 용량 분석 및 AI 정리 도구 Ruum의 공식 출시 내역과 업데이트 기록을 확인하세요.",
     keywords:
       "Ruum, ruum, 디스크 용량 분석, 디스크 정리, AI 디스크 정리, 대용량 파일 찾기, Mac 디스크 정리, Windows 디스크 분석, C드라이브 정리, NTFS MFT, Linux 디스크 용량, Docker 용량 정리, SSH 서버 디스크, MCP 디스크 도구, node_modules 정리, 무료 오픈소스",
-    ogImageAlt:
-      "Ruum — macOS, Windows, Linux용 무료 오픈소스 디스크 용량 분석 및 AI 디스크 정리 도구",
+    ogImageAlt: "Ruum — macOS, Windows, Linux용 오픈소스 디스크 용량 분석 및 AI 디스크 정리 도구",
     applicationSubCategory: "디스크 용량 분석 및 AI 디스크 정리 도구",
     alternateNames: ["ruum", "Ruum 디스크 용량 분석기", "Ruum AI 디스크 정리"],
     featureList: [
-      "macOS, Windows(관리자 NTFS MFT 직접 읽기), Linux용 고속 트리맵 디스크 용량 분석",
-      "O(1) AI 워치독 데몬 및 사용자 승인 게이트가 적용된 8개 도구 stdio MCP 서버",
+      "macOS, Windows(관리자 NTFS MFT 직접 읽기), Linux용 고속 트리맵 및 Cmd/Ctrl+F 검색",
+      "O(1) AI 워치독, Ruum Cloud AI, BYOK(OpenAI/Anthropic/Gemini), 로컬 CLI/ACP 및 8개 도구 MCP",
       "로컬 볼륨을 코어 레벨 읽기 전용으로 잠가 보호하는 Docker 공간 탐색기",
       "해시 검증된 정적 musl 스트리밍 기반의 sudo 없는 원격 SSH 디스크 진단",
-      "node_modules, Xcode, Cargo 빌드 캐시 등 재생성 가능한 개발 캐시 즉시 식별",
+      "네이티브 패키지 캐시 정리(pnpm/uv/npm/pip/go/bun) 및 툴 홈 보호",
       "휴지통 우선 이동, OS·마운트 경로 차단, 훅리스 Git 검사를 수행하는 Rust 안전 가드",
     ],
   },
@@ -34,9 +33,9 @@ export const ko: SiteCopy = {
     home: "홈",
     capabilities: "핵심 기능",
     safety: "안전 설계",
+    pricing: "요금",
     download: "다운로드",
     changelog: "변경 로그",
-    support: "후원",
     installCta: "설치하기",
     themeToDark: "Obsidian 다크 테마로 전환",
     themeToLight: "Warm Paper 라이트 테마로 전환",
@@ -46,10 +45,10 @@ export const ko: SiteCopy = {
   hero: {
     eyebrowPrefix: "Rust + GPUI",
     eyebrowTech: "macOS · Linux · Windows · GPL-3.0",
-    headlineLine1: "모든 드라이브에",
-    headlineLine2: "숨 쉴 여유를.",
+    headlineLine1: "에이전트가 채운 디스크,",
+    headlineLine2: "삭제는 당신이 결정합니다.",
     subcopy:
-      "Ruum은 macOS, Windows, Linux용 무료 오픈소스 디스크 용량 분석 및 AI 디스크 정리 도구입니다. 대용량 파일, 개발 캐시, Docker, 원격 SSH 서버 점유율을 트리맵으로 한눈에 파악하고 사용자 확인 후에만 안전하게 정리합니다.",
+      "코드 생성이 싸지면서 worktree, 빌드 캐시, Docker 레이어가 드라이브를 더 빨리 채웁니다. Ruum은 macOS, Windows, Linux의 실제 점유율을 보여 주고, Rust 안전 경계와 승인 창 앞에서 AI 제안을 멈춥니다.",
     primaryCta: "Ruum 다운로드",
     secondaryCta: "GitHub 보기",
     tourCta: "빠른 시작",
@@ -198,15 +197,15 @@ export const ko: SiteCopy = {
     },
   },
   capabilities: {
-    sectionEyebrow: "4가지 핵심 경쟁력",
-    sectionTitle: "AI 시대 워크스테이션과 프로덕션 서버를 위한 설계.",
+    sectionEyebrow: "왜 Agent나 docker prune에 바로 맡기면 안 될까요?",
+    sectionTitle: "삭제 자체는 쉽습니다. 무엇이 안전한지 판단하는 일이 병목입니다.",
     sectionSubtitle:
-      "수백 GB의 숨은 캐시, Docker 빌드 레이어, 원격 서버 병목을 즉시 드러내면서도 Rust 기반 안전 가드로 코드와 볼륨을 보호합니다.",
+      "코딩 Agent에게 du와 정리를 맡기거나 docker system prune -a를 실행하는 건 간단합니다. 하지만 한 번의 오판으로 푸시하지 않은 Git worktree, 로컬 Postgres 볼륨, PNPM_HOME까지 날아갈 수 있습니다. Ruum은 분석과 삭제 사이에 Rust 안전 경계를 세웁니다.",
     aiMcp: {
       eyebrow: "01 · AI 인텔리전스 & MCP",
       title: "O(1) 워치독 데몬 + 8개 도구의 stdio MCP 서버.",
       description:
-        "디스크 I/O 낭비 없이 여유 공간을 감시하고, 공간이 부족하면 설정한 AI CLI(Agy, Pi, Codex, Custom)로 정리 제안을 생성합니다. AI 에이전트용 MCP 서버도 내장했습니다.",
+        "디렉터리 탐색 없는 O(1) 백그라운드 워치독이 여유 공간을 감시합니다. 용량이 부족하면 Ruum Cloud AI, 개인 API 키(BYOK), 또는 터미널의 로컬 CLI/ACP(Claude Code, Codex, Cursor 등)로 정리 제안을 만들고, 승인 게이트가 적용된 8개의 stdio MCP 도구를 제공합니다.",
       bullets: [
         "OS 네이티브 상주: launchd (macOS), systemd --user (Linux), 무UAC Run (Windows)",
         "AI 제안은 Git 상태 경고가 포함된 독립 확인 창에서 사용자가 직접 체크 후 실행",
@@ -220,6 +219,27 @@ export const ko: SiteCopy = {
       toolCol: "도구명",
       scopeCol: "범위",
       guardCol: "안전 경계",
+      footerSpec: "헤드리스 stdio MCP · GUI 실행 불필요",
+      humanGatedBadge: "사용자 승인 필수",
+      tools: {
+        list_volumes: { scope: "로컬 / SSH", guard: "읽기 전용 마운트 확인 · 파일 탐색 없음" },
+        scan_directory: { scope: "로컬 / SSH", guard: "읽기 전용 스캔 · 세션 내 캐시 유지" },
+        inspect_subtree: { scope: "로컬 / SSH", guard: "읽기 전용 트리 조회 및 문자열 검색" },
+        find_reclaimable: {
+          scope: "로컬 / SSH",
+          guard: "캐시·빌드 폴더·오래된 worktree 휴리스틱 탐지",
+        },
+        check_git_safety: { scope: "로컬 전용", guard: "훅리스 Git 상태 검사 (ssh_host 차단)" },
+        plan_removal: { scope: "로컬 / SSH", guard: "안전 가드 사전 검증 전용 · 실제 삭제 없음" },
+        trash_paths: {
+          scope: "로컬 / SSH",
+          guard: "데스크톱 Confirm Cleanup 체크박스 승인 필수",
+        },
+        delete_permanently: {
+          scope: "로컬 전용",
+          guard: "GUI 승인 + Touch ID 등 OS 네이티브 인증",
+        },
+      },
     },
     ssh: {
       eyebrow: "02 · 원격 SSH 진단",
@@ -277,13 +297,14 @@ export const ko: SiteCopy = {
       description:
         "Rust와 GPUI로 네이티브 렌더링됩니다. 타일 면적은 실제 할당 블록 크기에 비례하며(Windows 관리자 실행 시 NTFS MFT 직접 읽기), 빗금으로 정리 대상을 즉시 식별합니다.",
       bullets: [
-        "메모이제이션 확장: ~에서 /로 넓혀도 기존 스캔 서브트리를 재사용",
-        "하드링크 중복 제거로 동일 inode를 한 번만 계산하는 정확한 용량 측정",
-        "중첩 선택을 이중 합산하지 않는 실시간 여유 공간 예측 미터",
+        "Explore 인라인 검색(Cmd/Ctrl+F, IME 지원) 및 ~에서 /로 메모이제이션 확장",
+        "네이티브 캐시 정리(pnpm/uv/npm/pip/go/bun) 우선 실행 및 툴 홈 경로 보호",
+        "하드링크 중복 제거와 이중 합산 없는 실시간 여유 공간 예측 미터",
       ],
       legendTitle: "카테고리 시맨틱 팔레트",
       hatchCaption:
         "45° 빗금 = 재생성 가능한 node_modules, Xcode / Cargo 빌드 캐시, worktree, 패키지 저장소",
+      categoryCountLabel: "10개 카테고리",
       categories: [
         "코드",
         "Agent 임시",
@@ -344,24 +365,17 @@ export const ko: SiteCopy = {
   },
   installBand: {
     eyebrow: "15초 만에 시작하기",
-    title: "로컬 드라이브와 원격 서버 모두에 여유 공간을 되돌려주세요.",
-    subtitle:
-      "단일 바이너리에 데스크톱 GUI, SSH 스캐너, 워치독, stdio MCP 서버가 모두 통합되어 있습니다.",
+    title: "판단은 직접, 탐색은 Ruum에 맡기세요.",
+    subtitle: "단일 바이너리에 GUI, SSH 스캐너, 워치독, stdio MCP 서버가 통합되어 있습니다.",
     downloadPageBtn: "전체 설치 파일 보기",
     changelogBtn: "변경 로그 보기",
-  },
-  support: {
-    eyebrow: "OPEN SOURCE · GPL-3.0",
-    title: "커피 한 잔 사주기",
-    description:
-      "Ruum이 디스크 공간을 되찾고 정리 시간을 줄이는 데 도움이 되었다면, 커피 한 잔으로 응원해 주세요.",
-    kofiCta: "Ko-fi에서 커피 한 잔 사주기",
-    kofiNote: "Ko-fi 일회성 후원 · Ruum은 언제나 무료 오픈소스로 유지됩니다.",
-    wechatTrigger: "",
-    wechatModalTitle: "",
-    wechatHint: "",
-    wechatAlt: "",
-    closeLabel: "닫기",
+    freeSummaryBadge: "영구 무료 · GPL-3.0-ONLY",
+    freeSummaryBody:
+      "데스크톱 앱, CLI, Docker, SSH, 8개 도구 MCP, BYOK, 로컬 CLI/ACP는 모두 무료입니다. 이미 API 키나 로컬 코딩 Agent가 있다면 한 푼도 낼 필요가 없습니다.",
+    cloudSummaryBadge: "선택형 옵션 · 일회성 패스",
+    cloudSummaryBody:
+      "키 관리 없이 바로 쓰는 호스팅 AI가 필요할 때만 Ruum Cloud AI를 선택하세요. 기기당 3회 무료 체험, 자동 갱신 없음, Paddle.com 세금 포함가.",
+    pricingLinkLabel: "요금 보기",
   },
   downloadPage: {
     eyebrow: "배포 및 무결성 검증",
@@ -425,19 +439,25 @@ export const ko: SiteCopy = {
     etymologyTitle: '왜 "Ruum"인가요?',
     etymologyBody:
       "고대 노르드어로 넓고 탁 트인 여유 공간(rúm)을 뜻하는 단어에서 유래했습니다. 쌓인 빌드 산출물과 오래된 캐시를 비워 드라이브에 숨 쉴 공간을 되돌려줍니다.",
-    license: "GPL-3.0-only · JsonLee12138 오픈소스 프로젝트",
+    license: `GPL-3.0-only · 운영자: ${LEGAL_OPERATOR_NAME} (JsonLee12138)`,
+    morNotice:
+      "핵심 데스크톱 앱과 CLI는 무료 오픈소스이며, 선택형 Ruum Cloud AI 주문은 Paddle.com(Merchant of Record)이 처리합니다.",
     groups: {
       product: "제품",
       community: "오픈소스",
+      legal: "법적 고지",
       contact: "연락처",
     },
     links: {
       github: "GitHub",
       releases: "Releases",
       issues: "Issues",
+      pricing: "요금",
       download: "다운로드",
       changelog: "변경 로그",
-      support: "후원",
+      terms: "이용약관",
+      privacy: "개인정보처리방침",
+      refund: "환불 정책",
       email: "이메일",
       discord: "Discord 커뮤니티",
     },

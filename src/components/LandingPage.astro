@@ -7,7 +7,6 @@ import McpShowcase from './McpShowcase';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import SupportSection from './SupportSection.astro';
 
 interface Props {
   locale: Locale;
@@ -16,6 +15,7 @@ interface Props {
 const { locale } = Astro.props;
 const copy = getCopy(locale);
 const latestTag = releasesData.stable?.tag ?? 'v0.2.2';
+const pricingHref = localePath(locale, 'pricing');
 const downloadHref = localePath(locale, 'download');
 const changelogHref = localePath(locale, 'changelog');
 
@@ -280,7 +280,7 @@ const CATEGORY_SWATCHES = [
                 <span class="font-mono text-[11.5px] font-semibold text-ink">
                   {copy.capabilities.visual.legendTitle}
                 </span>
-                <span class="font-mono text-[11px] text-ink-muted">10 categories</span>
+                <span class="font-mono text-[11px] text-ink-muted">{copy.capabilities.visual.categoryCountLabel}</span>
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -358,8 +358,39 @@ const CATEGORY_SWATCHES = [
             <a href={downloadHref} class="btn-primary px-5 py-2.5 text-[13.5px] no-underline">
               {copy.installBand.downloadPageBtn}
             </a>
+            <a href={pricingHref} class="btn-secondary px-4 py-2.5 text-[13.5px] no-underline">
+              {copy.nav.pricing}
+            </a>
             <a href={changelogHref} class="btn-secondary px-4 py-2.5 text-[13.5px] no-underline">
               {copy.installBand.changelogBtn}
+            </a>
+          </div>
+        </div>
+
+        <div class="grid gap-px bg-hairline border border-hairline md:grid-cols-2 rounded-[2px] overflow-hidden">
+          <div class="bg-surface p-4 sm:p-5 space-y-1.5">
+            <div class="font-mono text-[11px] font-semibold tracking-wider text-ink-muted">
+              {copy.installBand.freeSummaryBadge}
+            </div>
+            <p class="text-[13px] leading-relaxed text-ink-secondary m-0">
+              {copy.installBand.freeSummaryBody}
+            </p>
+          </div>
+          <div class="bg-surface p-4 sm:p-5 flex flex-col justify-between gap-2">
+            <div class="space-y-1.5">
+              <div class="font-mono text-[11px] font-semibold tracking-wider text-amber">
+                {copy.installBand.cloudSummaryBadge}
+              </div>
+              <p class="text-[13px] leading-relaxed text-ink-secondary m-0">
+                {copy.installBand.cloudSummaryBody}
+              </p>
+            </div>
+            <a
+              href={pricingHref}
+              class="inline-flex items-center gap-1 font-mono text-[12px] font-medium text-amber hover:underline no-underline self-start"
+            >
+              <span>{copy.installBand.pricingLinkLabel}</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -367,8 +398,6 @@ const CATEGORY_SWATCHES = [
         <InstallBar client:visible copy={copy.installBar} downloadHref={downloadHref} />
       </div>
     </section>
-
-    <SupportSection locale={locale} variant="section" />
   </main>
 
   <Footer locale={locale} subpath="" />

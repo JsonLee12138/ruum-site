@@ -1,3 +1,4 @@
+import { LEGAL_OPERATOR_NAME } from "./legal/constants.ts";
 import type { SiteCopy } from "./types";
 
 export const zh: SiteCopy = {
@@ -5,26 +6,26 @@ export const zh: SiteCopy = {
   localeLabel: "中文",
   htmlLang: "zh-CN",
   meta: {
-    homeTitle: "Ruum — 免费开源磁盘空间分析与 AI 磁盘清理工具 | Mac · Windows · Linux",
+    homeTitle: "Ruum — 开源磁盘空间分析与 AI 磁盘清理工具 | Mac · Windows · Linux",
     homeDescription:
-      "Ruum 是支持 macOS、Windows（C盘 NTFS 极速扫描）与 Linux 的免费开源磁盘空间分析与 AI 磁盘清理工具。树状图直观定位大文件、开发缓存、Docker 与远程 SSH 服务器占用，内置 MCP 服务安全清理。",
-    downloadTitle: "下载 Ruum — macOS、Windows 与 Linux 免费磁盘清理及空间分析工具",
+      "Ruum 是支持 macOS、Windows（C盘 NTFS 极速扫描）与 Linux 的开源磁盘空间分析与 AI 磁盘清理工具（GPL-3.0-only）。树状图直观定位大文件、开发缓存、Docker 与远程 SSH 占用，内置 MCP 服务安全清理，可选托管 Ruum Cloud AI。",
+    downloadTitle: "下载 Ruum — macOS、Windows 与 Linux 开源磁盘清理及空间分析工具",
     downloadDescription:
       "免费下载经过 SHA-256 校验与 Sigstore 签名的 Ruum 桌面端安装包与服务器 CLI，支持 macOS (Apple Silicon/Intel)、Windows C盘极速扫描与 Linux。",
     changelogTitle: "Ruum 更新日志 — 跨平台 AI 磁盘空间分析与清理工具版本记录",
     changelogDescription:
       "查看 Ruum 磁盘空间分析与 AI 清理工具在 macOS、Windows 与 Linux 平台上的完整发布历史与特性迭代。",
     keywords:
-      "Ruum, ruum, 磁盘工具, 磁盘清理工具, 磁盘空间分析, AI磁盘工具, AI磁盘清理, Mac磁盘清理, Mac系统数据清理, Windows磁盘分析工具, C盘清理工具, Linux磁盘占用, Docker空间清理, SSH服务器磁盘满, MCP磁盘工具, 大文件查找, node_modules清理, 免费开源",
-    ogImageAlt: "Ruum — 免费开源磁盘空间分析与 AI 磁盘清理工具（macOS / Windows / Linux）",
+      "Ruum, ruum, 磁盘工具, 磁盘清理工具, 磁盘空间分析, AI磁盘工具, AI磁盘清理, Mac磁盘清理, Mac系统数据清理, Windows磁盘分析工具, C盘清理工具, Linux磁盘占用, Docker空间清理, SSH服务器磁盘满, MCP磁盘工具, 大文件查找, node_modules清理, 开源",
+    ogImageAlt: "Ruum — 开源磁盘空间分析与 AI 磁盘清理工具（macOS / Windows / Linux）",
     applicationSubCategory: "跨平台磁盘空间分析与 AI 磁盘清理工具",
     alternateNames: ["ruum", "Ruum 磁盘空间分析工具", "Ruum AI 磁盘清理工具"],
     featureList: [
-      "支持 macOS、Windows（管理员直读 NTFS MFT）与 Linux 的实时树状图磁盘空间分析",
-      "O(1) AI Watchdog 守护与 8 工具 stdio MCP 服务，强制弹窗确认防误删",
+      "支持 macOS、Windows（管理员直读 NTFS MFT）与 Linux 的实时树状图与 Cmd/Ctrl+F 搜索",
+      "O(1) AI Watchdog、Ruum Cloud AI、BYOK（OpenAI/Anthropic/Gemini）、本地 CLI/ACP 与 8 工具 MCP 服务",
       "内置 Docker 空间清理与本地卷（Local Volumes）核心层只读锁定保护",
       "免 sudo 远程 SSH 磁盘诊断，自动部署哈希校验的静态 musl 扫描流",
-      "一眼识别 node_modules、Xcode、Cargo 构建缓存与可清理开发目录",
+      "原生包管理器清理（pnpm、uv、npm、pip、go、bun）并保护工具主目录",
       "Rust 核心安全护栏：默认移入废纸篓、屏蔽系统目录并免 Hook 检查 Git 状态",
     ],
   },
@@ -32,9 +33,9 @@ export const zh: SiteCopy = {
     home: "首页",
     capabilities: "核心能力",
     safety: "安全护栏",
+    pricing: "定价",
     download: "下载安装",
     changelog: "更新日志",
-    support: "打赏",
     installCta: "立即安装",
     themeToDark: "切换至黑曜石深色主题",
     themeToLight: "切换至暖纸制图浅色主题",
@@ -44,10 +45,10 @@ export const zh: SiteCopy = {
   hero: {
     eyebrowPrefix: "Rust + GPUI",
     eyebrowTech: "macOS · Linux · Windows · GPL-3.0",
-    headlineLine1: "看清谁占满了硬盘，",
-    headlineLine2: "安全腾出呼吸空间。",
+    headlineLine1: "Agent 把盘写满，",
+    headlineLine2: "由你决定删什么。",
     subcopy:
-      "Ruum 是支持 macOS、Windows 与 Linux 的免费开源磁盘空间分析与 AI 磁盘清理工具。树状图直观定位本地大文件、开发缓存、Docker 与远程 SSH 占用，内置 AI 守护与 MCP 服务——任何清理均需你确认后执行。",
+      "生成代码变得越来越便宜，副作用是 Worktree、构建缓存与 Docker 层比以往更快塞满硬盘。Ruum 把 macOS、Windows 与 Linux 的空间真相摊开在眼前，用 Rust 护栏兜底，让 AI 提案永远停在确认窗前。",
     primaryCta: "下载 Ruum",
     secondaryCta: "GitHub 仓库",
     tourCta: "快速开始",
@@ -194,15 +195,15 @@ export const zh: SiteCopy = {
     },
   },
   capabilities: {
-    sectionEyebrow: "四大核心优势",
-    sectionTitle: "为 AI 时代开发机与生产服务器而造。",
+    sectionEyebrow: "为什么不直接让 Agent 删，或跑 docker prune？",
+    sectionTitle: "删除本身很便宜，判断「什么能删」才是瓶颈。",
     sectionSubtitle:
-      "把数百 GB 的隐藏占用、Docker 冗余层与远程服务器瓶颈一次性摊开在眼前，同时用 Rust 硬边界守住代码、数据卷与服务器安全。",
+      "你当然可以让编码 Agent 跑一遍 du 顺手清理，或直接敲下 docker system prune -a。但一次误判就可能清空三天没 push 的 Git worktree、本地 Postgres 数据卷，或连带删掉 PNPM_HOME。Ruum 把 Rust 硬边界横在「看见」与「删除」之间。",
     aiMcp: {
       eyebrow: "01 · AI 智能分析与 MCP",
       title: "Watchdog 低开销守护 + 8 工具原生 stdio MCP 服务。",
       description:
-        "O(1) 后台守护进程在不遍历目录的情况下监测可用容量，低空间时调用你配置的 AI CLI（Agy / Pi / Codex / Custom）生成清理建议，同时为 AI Agent 提供 8 个标准化 MCP 工具。",
+        "O(1) 后台守护进程在不遍历目录的前提下监测容量。空间吃紧时，可通过 Ruum Cloud AI、自带 API Key（BYOK），或终端里现有的本地 CLI / ACP（Claude Code、Codex、Cursor 等）生成提案，并原生暴露 8 个受人工确认门控的 stdio MCP 工具。",
       bullets: [
         "原生系统服务：launchd (macOS)、systemd --user (Linux)、无 UAC 自启 (Windows)",
         "AI 清理建议强制弹出独立 Confirm Cleanup 窗口，并附带 Git 脏状态警告",
@@ -216,6 +217,21 @@ export const zh: SiteCopy = {
       toolCol: "工具名称",
       scopeCol: "作用范围",
       guardCol: "安全边界",
+      footerSpec: "无头 stdio MCP · 无需拉起桌面窗口",
+      humanGatedBadge: "人工强确认",
+      tools: {
+        list_volumes: { scope: "本机 / SSH", guard: "只读挂载探测，零目录遍历" },
+        scan_directory: { scope: "本机 / SSH", guard: "只读扫描，会话内缓存复用" },
+        inspect_subtree: { scope: "本机 / SSH", guard: "只读子树检索与子串搜索" },
+        find_reclaimable: {
+          scope: "本机 / SSH",
+          guard: "启发式识别缓存、构建目录与陈旧 worktree",
+        },
+        check_git_safety: { scope: "仅本机", guard: "免 Hook 只读 Git 状态检查，拒绝 ssh_host" },
+        plan_removal: { scope: "本机 / SSH", guard: "经安全护栏预演校验，绝不执行删除" },
+        trash_paths: { scope: "本机 / SSH", guard: "必须通过桌面 Confirm Cleanup 勾选确认" },
+        delete_permanently: { scope: "仅本机", guard: "桌面勾选确认 + 系统原生鉴权（Touch ID）" },
+      },
     },
     ssh: {
       eyebrow: "02 · 远程 SSH 诊断",
@@ -273,13 +289,14 @@ export const zh: SiteCopy = {
       description:
         "基于 Rust 与 GPUI GPU 原生渲染。面积严格对应真实占用块大小（Windows 管理员模式下直读 NTFS MFT 主文件表），斜纹将数据类型与可清理状态完全解耦。",
       bullets: [
-        "支持记忆化放大目录范围：从 ~ 扩展到 / 时复用已扫描子树，不重复遍历",
-        "硬链接多路径去重，自底向上汇总时仅统计一次真实 inode 占用",
-        "实时可用空间预测条自动合并嵌套标记，绝不重复计算可释放容量",
+        "支持 Explore 内联搜索（Cmd/Ctrl+F，兼容中文 IME）与从 ~ 到 / 的记忆化放大",
+        "优先调用原生包管理器命令清理（pnpm/uv/npm/pip/go/bun），保护工具主目录",
+        "硬链接多路径去重，实时可用空间预测条自动合并嵌套标记不重复计算",
       ],
       legendTitle: "分类语义色板",
       hatchCaption:
         "45° 斜纹 = 可安全清理的 node_modules、Xcode / Cargo 构建缓存、Worktree 或包存储",
+      categoryCountLabel: "10 类语义",
       categories: [
         "代码",
         "Agent 临时区",
@@ -338,23 +355,17 @@ export const zh: SiteCopy = {
   },
   installBand: {
     eyebrow: "15 秒极速上手",
-    title: "让本地开发机与远程服务器重新拥有呼吸空间。",
-    subtitle: "单文件同时包含桌面端可视化界面、SSH 扫描引擎、Watchdog 守护与 stdio MCP 服务。",
+    title: "把判断留给自己，把翻找交给 Ruum。",
+    subtitle: "单文件包含桌面界面、SSH 扫描引擎、Watchdog 与 stdio MCP 服务。",
     downloadPageBtn: "查看全部安装包",
     changelogBtn: "查看更新日志",
-  },
-  support: {
-    eyebrow: "开源项目 · GPL-3.0",
-    title: "请我喝杯咖啡",
-    description:
-      "如果 Ruum 帮你找回了宝贵的磁盘空间或节省了排查时间，欢迎请我喝杯咖啡，你的支持是我持续维护的动力。",
-    kofiCta: "",
-    kofiNote: "",
-    wechatTrigger: "微信赞赏码",
-    wechatModalTitle: "微信扫码 · 请我喝杯咖啡",
-    wechatHint: "使用微信扫一扫赞赏支持 · Ruum 始终保持免费开源。",
-    wechatAlt: "Json Lee 的微信赞赏码（请我喝杯咖啡）",
-    closeLabel: "关闭赞赏码弹窗",
+    freeSummaryBadge: "永久免费 · GPL-3.0-ONLY",
+    freeSummaryBody:
+      "桌面应用、CLI、Docker、SSH、8 工具 MCP、BYOK 与本地 CLI/ACP 全部免费。如果你已有 API Key 或本地编码 Agent，一分钱都不用花。",
+    cloudSummaryBadge: "可选增值 · 一次性时长 PASS",
+    cloudSummaryBody:
+      "只有不想自己管密钥、想开箱即用托管模型时再按需购买 Ruum Cloud AI——每台设备附赠 3 次免费体验，绝无自动续费，全部含税一口价。",
+    pricingLinkLabel: "查看定价",
   },
   downloadPage: {
     eyebrow: "发行版与校验中心",
@@ -418,19 +429,25 @@ export const zh: SiteCopy = {
     etymologyTitle: '为什么叫 "Ruum"？',
     etymologyBody:
       "源自古诺尔斯语中表示「开阔空间与宽敞余地」（rúm）的词义——扫除积灰缓存与构建残留，让每块磁盘重获通透的呼吸空间。",
-    license: "GPL-3.0-only · 由 JsonLee12138 开源维护",
+    license: `GPL-3.0-only · 运营主体：${LEGAL_OPERATOR_NAME}（JsonLee12138）`,
+    morNotice:
+      "核心桌面应用与 CLI 永久免费开源；可选 Ruum Cloud AI 海外订单由 Paddle.com（Merchant of Record）处理。",
     groups: {
       product: "产品",
       community: "开源社区",
+      legal: "法律合规",
       contact: "联系",
     },
     links: {
       github: "GitHub",
       releases: "Releases",
       issues: "问题反馈",
+      pricing: "定价",
       download: "下载安装",
       changelog: "更新日志",
-      support: "打赏",
+      terms: "服务条款",
+      privacy: "隐私政策",
+      refund: "退款政策",
       email: "邮箱",
       discord: "Discord 社区",
     },

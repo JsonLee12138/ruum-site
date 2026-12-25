@@ -1,5 +1,6 @@
 ---
 import { LOCALES, getCopy, localePath, type Locale } from '../i18n';
+import { LEGAL_CONTACT_EMAIL } from '../i18n/legal';
 
 interface Props {
   locale: Locale;
@@ -12,11 +13,11 @@ const copy = getCopy(locale);
 const homeUrl = localePath(locale);
 const capHref = subpath ? `${homeUrl}#capabilities` : '#capabilities';
 const safetyHref = subpath ? `${homeUrl}#safety` : '#safety';
-const supportHref = subpath ? `${homeUrl}#support` : '#support';
 
 const productLinks = [
   { label: copy.nav.capabilities, href: capHref },
   { label: copy.nav.safety, href: safetyHref },
+  { label: copy.footer.links.pricing, href: localePath(locale, 'pricing') },
   { label: copy.footer.links.download, href: localePath(locale, 'download') },
   { label: copy.footer.links.changelog, href: localePath(locale, 'changelog') },
 ];
@@ -25,29 +26,34 @@ const communityLinks = [
   { label: copy.footer.links.github, href: 'https://github.com/JsonLee12138/Ruum', external: true },
   { label: copy.footer.links.releases, href: 'https://github.com/JsonLee12138/Ruum/releases', external: true },
   { label: copy.footer.links.issues, href: 'https://github.com/JsonLee12138/Ruum/issues', external: true },
-  { label: copy.footer.links.support, href: supportHref, external: false },
+];
+
+const legalLinks = [
+  { label: copy.footer.links.terms, href: localePath(locale, 'terms') },
+  { label: copy.footer.links.privacy, href: localePath(locale, 'privacy') },
+  { label: copy.footer.links.refund, href: localePath(locale, 'refund') },
 ];
 
 const contactLinks = [
-  { label: copy.footer.links.email, href: 'mailto:lijunsong2@gmail.com', external: false },
+  { label: copy.footer.links.email, href: `mailto:${LEGAL_CONTACT_EMAIL}`, external: false },
   { label: copy.footer.links.discord, href: 'https://discord.com/invite/666U6JTCQY', external: true },
 ];
 ---
 
 <footer class="border-t border-hairline bg-surface">
   <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
-    <div class="grid gap-10 md:grid-cols-[1.2fr_1.3fr]">
+    <div class="grid gap-10 lg:grid-cols-[1.05fr_1.65fr]">
       <div class="space-y-3">
         <div class="flex items-center gap-2.5">
           <img src="/ruum.svg" alt={copy.footer.logoAlt} width="22" height="22" class="h-[22px] w-[22px] rounded-[3px]" />
           <span class="text-[14px] font-semibold tracking-tight text-ink">{copy.footer.etymologyTitle}</span>
         </div>
-        <p class="max-w-[460px] text-[13px] leading-relaxed text-ink-secondary m-0">
+        <p class="max-w-[420px] text-[13px] leading-relaxed text-ink-secondary m-0">
           {copy.footer.etymologyBody}
         </p>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-10">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8">
         <nav aria-label={copy.footer.groups.product}>
           <h3 class="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink m-0 mb-3">
             {copy.footer.groups.product}
@@ -87,6 +93,23 @@ const contactLinks = [
           </ul>
         </nav>
 
+        <nav aria-label={copy.footer.groups.legal}>
+          <h3 class="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink m-0 mb-3">
+            {copy.footer.groups.legal}
+          </h3>
+          <ul class="m-0 list-none p-0 space-y-2.5 text-[13px] text-ink-secondary">
+            {
+              legalLinks.map((item) => (
+                <li>
+                  <a href={item.href} class="no-underline text-inherit hover:text-ink transition-colors">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
         <nav aria-label={copy.footer.groups.contact}>
           <h3 class="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink m-0 mb-3">
             {copy.footer.groups.contact}
@@ -111,10 +134,13 @@ const contactLinks = [
       </div>
     </div>
 
-    <div class="mt-10 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <p class="font-mono text-[11.5px] text-ink-muted m-0">{copy.footer.license}</p>
+    <div class="mt-10 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-1">
+        <p class="font-mono text-[11.5px] text-ink-muted m-0">{copy.footer.license}</p>
+        <p class="font-mono text-[11px] text-ink-muted m-0 leading-relaxed">{copy.footer.morNotice}</p>
+      </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         {
           LOCALES.map((loc) => {
             const locCopy = getCopy(loc);

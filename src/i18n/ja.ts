@@ -1,3 +1,4 @@
+import { LEGAL_OPERATOR_NAME } from "./legal/constants.ts";
 import type { SiteCopy } from "./types";
 
 export const ja: SiteCopy = {
@@ -6,10 +7,10 @@ export const ja: SiteCopy = {
   htmlLang: "ja",
   meta: {
     homeTitle:
-      "Ruum — 無料オープンソースのディスク容量解析・AI ディスク整理ツール (Mac / Windows / Linux)",
+      "Ruum — オープンソースのディスク容量解析・AI ディスク整理ツール (Mac / Windows / Linux)",
     homeDescription:
-      "Ruum は macOS、Windows（NTFS MFT 高速解析）、Linux 対応の無料オープンソース・ディスク容量解析 & AI ディスク整理ツール。大容量ファイル、開発キャッシュ、Docker、SSH サーバーを可視化し、MCP 連携で安全に空き容量を確保します。",
-    downloadTitle: "Ruum をダウンロード — macOS / Windows / Linux 対応無料ディスク容量解析ツール",
+      "Ruum は macOS、Windows（NTFS MFT 高速解析）、Linux 対応のオープンソース・ディスク容量解析 & AI ディスク整理ツール（GPL-3.0-only）。大容量ファイル、開発キャッシュ、Docker、SSH サーバーを可視化し、任意の Ruum Cloud AI と MCP 連携で安全に整理できます。",
+    downloadTitle: "Ruum をダウンロード — macOS / Windows / Linux 対応オープンソース容量解析",
     downloadDescription:
       "SHA-256 チェックサムと Sigstore 来歴証明付きの Ruum デスクトップ版インストーラーとヘッドレス CLI（macOS Apple Silicon・Intel / Windows / Linux）を無料ダウンロード。",
     changelogTitle: "Ruum 変更履歴 — ディスク容量解析・AI ディスク整理ツールのリリース記録",
@@ -18,15 +19,15 @@ export const ja: SiteCopy = {
     keywords:
       "Ruum, ruum, ディスク容量解析, ディスク整理, 空き容量 増やす, AI ディスク整理, 大容量ファイル 検索, Mac ディスク容量, Windows ディスク解析, NTFS MFT, Linux ディスク使用量, Docker 容量整理, SSH ディスク解析, MCP ディスクツール, node_modules 削除, オープンソース, 無料",
     ogImageAlt:
-      "Ruum — macOS・Windows・Linux 対応の無料オープンソース・ディスク容量解析 & AI ディスク整理ツール",
+      "Ruum — macOS・Windows・Linux 対応のオープンソース・ディスク容量解析 & AI ディスク整理ツール",
     applicationSubCategory: "ディスク容量解析・AI ディスク整理ツール",
     alternateNames: ["ruum", "Ruum ディスク容量解析", "Ruum AI ディスク整理"],
     featureList: [
-      "macOS、Windows（管理者 NTFS MFT 直接読み取り）、Linux 対応のツリーマップ容量解析",
-      "O(1) AI ウォッチドッグ常駐と 8 ツール対応 stdio MCP サーバー（人間承認ゲート付き）",
-      "ローカルボリュームを読み取り専用ロックで完全保護する Docker 容量エクスプローラー",
+      "macOS、Windows（管理者 NTFS MFT 直接読み取り）、Linux 対応のツリーマップと Cmd/Ctrl+F 検索",
+      "O(1) AI ウォッチドッグ、Ruum Cloud AI、BYOK（OpenAI/Anthropic/Gemini）、ローカル CLI/ACP & 8 ツール MCP",
+      "ローカルボリュームを読み取り専用ロックで保護する Docker 容量エクスプローラー",
       "ハッシュ検証済み静的 musl スキャナーによる sudo 不要のリモート SSH 診断",
-      "node_modules、Xcode、Cargo ビルドキャッシュなど開発用キャッシュを斜線で即座に特定",
+      "ネイティブキャッシュ整理（pnpm/uv/npm/pip/go/bun）とツールホーム保護",
       "ゴミ箱移動を標準とし OS・マウント保護とフックレス Git 検査を行う Rust 安全ガード",
     ],
   },
@@ -34,9 +35,9 @@ export const ja: SiteCopy = {
     home: "ホーム",
     capabilities: "主な機能",
     safety: "安全設計",
+    pricing: "料金",
     download: "ダウンロード",
     changelog: "変更履歴",
-    support: "支援",
     installCta: "インストール",
     themeToDark: "ダークテーマ（Obsidian）へ切替",
     themeToLight: "ライトテーマ（Warm Paper）へ切替",
@@ -46,10 +47,10 @@ export const ja: SiteCopy = {
   hero: {
     eyebrowPrefix: "Rust + GPUI",
     eyebrowTech: "macOS · Linux · Windows · GPL-3.0",
-    headlineLine1: "すべてのドライブに、",
-    headlineLine2: "確かな余白を。",
+    headlineLine1: "Agent が埋めた容量を、",
+    headlineLine2: "あなたの判断で空ける。",
     subcopy:
-      "Ruum は macOS・Windows・Linux 対応の無料オープンソース・ディスク容量解析 & AI ディスク整理ツールです。大容量ファイル、開発キャッシュ、Docker、SSH サーバーを高速ツリーマップで可視化し、確認後にのみ安全に整理します。",
+      "コード生成が安くなった結果、worktree やビルドキャッシュ、Docker レイヤーは以前より早くドライブを圧迫します。Ruum は macOS・Windows・Linux の実使用量を可視化し、Rust の安全境界と確認ウィンドウで無断削除を止めます。",
     primaryCta: "Ruum をダウンロード",
     secondaryCta: "GitHub で見る",
     tourCta: "クイックスタート",
@@ -200,15 +201,15 @@ export const ja: SiteCopy = {
     },
   },
   capabilities: {
-    sectionEyebrow: "4 つのコア強み",
-    sectionTitle: "AI 時代の開発端末と本番サーバーのために。",
+    sectionEyebrow: "なぜ Agent や docker prune に丸投げできないのか",
+    sectionTitle: "削除自体は安い。安全に見極める判断こそがボトルネック。",
     sectionSubtitle:
-      "肥大化したキャッシュ、Docker ビルド層、リモートサーバーのボトルネックを可視化し、Rust の堅牢な安全ガードで保護します。",
+      "コーディング Agent に du と削除を任せたり、docker system prune -a を叩いたりするのは簡単です。けれど一度の誤判断で、未プッシュの Git worktree やローカル DB ボリューム、PNPM_HOME まで吹き飛びます。Ruum は解析と削除の間に Rust の安全境界を置きます。",
     aiMcp: {
       eyebrow: "01 · AI インテリジェンス & MCP",
       title: "O(1) ウォッチドッグ + 8 ツール対応 stdio MCP サーバー。",
       description:
-        "バックグラウンド走査ゼロで空き容量を監視し、容量不足時には設定済み AI CLI（Agy / Pi / Codex / Custom）で整理案を作成。AI エージェント向けに 8 つの型付き MCP ツールを提供します。",
+        "ディレクトリ走査ゼロの O(1) 常駐ウォッチドッグが空き容量を監視します。容量不足時は Ruum Cloud AI、自分の API キー（BYOK）、または手元のローカル CLI / ACP（Claude Code、Codex、Cursor など）で整理案を作成し、承認ゲート付きの 8 つの stdio MCP ツールを公開します。",
       bullets: [
         "OS ネイティブ常駐：launchd (macOS)、systemd --user (Linux)、非 UAC Run (Windows)",
         "AI 提案は常に Git 未コミット警告付きの独立確認ウィンドウで人間が承認",
@@ -222,6 +223,39 @@ export const ja: SiteCopy = {
       toolCol: "ツール名",
       scopeCol: "対象",
       guardCol: "安全境界",
+      footerSpec: "ヘッドレス stdio MCP · GUI 起動不要",
+      humanGatedBadge: "人間承認必須",
+      tools: {
+        list_volumes: { scope: "ローカル / SSH", guard: "読み取り専用マウント確認・走査ゼロ" },
+        scan_directory: {
+          scope: "ローカル / SSH",
+          guard: "読み取り専用スキャン・セッションキャッシュ",
+        },
+        inspect_subtree: {
+          scope: "ローカル / SSH",
+          guard: "読み取り専用ツリー参照と部分一致検索",
+        },
+        find_reclaimable: {
+          scope: "ローカル / SSH",
+          guard: "キャッシュ・ビルド出力・古い worktree を抽出",
+        },
+        check_git_safety: {
+          scope: "ローカルのみ",
+          guard: "フックレス Git 状態確認（ssh_host 拒否）",
+        },
+        plan_removal: {
+          scope: "ローカル / SSH",
+          guard: "安全ガードで事前検証のみ・削除は不実行",
+        },
+        trash_paths: {
+          scope: "ローカル / SSH",
+          guard: "デスクトップ確認チェックボックス承認が必須",
+        },
+        delete_permanently: {
+          scope: "ローカルのみ",
+          guard: "GUI 承認 + Touch ID 等の OS ネイティブ認証",
+        },
+      },
     },
     ssh: {
       eyebrow: "02 · リモート SSH 解析",
@@ -279,13 +313,14 @@ export const ja: SiteCopy = {
       description:
         "Rust + GPUI によるネイティブ描画。Windows では管理者権限時に NTFS MFT を直接読み取り高速化。色と斜線の二軸表現で整理判断を一瞬で下せます。",
       bullets: [
-        "メモ化拡大：~ から / へ広げてもスキャン済みサブツリーを再利用",
-        "ハードリンクの重複排除により実消費ブロック（st_blocks）を正確に集計",
-        "親子フォルダを重複カウントしないリアルタイム空き容量予測メーター",
+        "Explore インライン検索（Cmd/Ctrl+F・IME 対応）と ~ から / へのメモ化拡大",
+        "ネイティブ掃除コマンド（pnpm/uv/npm/pip/go/bun）優先実行とツールホーム保護",
+        "ハードリンク重複排除と重複カウントしない空き容量予測メーター",
       ],
       legendTitle: "カテゴリ配色ガイド",
       hatchCaption:
         "45° 斜線 = 再生成可能な node_modules、Xcode / Cargo ビルドキャッシュ、worktree、パッケージストア",
+      categoryCountLabel: "10 カテゴリ",
       categories: [
         "コード",
         "Agent 一時",
@@ -346,24 +381,17 @@ export const ja: SiteCopy = {
   },
   installBand: {
     eyebrow: "15 秒で導入完了",
-    title: "開発マシンにもサーバーにも、ゆとりのある空き容量を。",
-    subtitle:
-      "1 つのバイナリにデスクトップ GUI、SSH スキャナー、Watchdog、stdio MCP サーバーをすべて内蔵。",
+    title: "判断はあなたのまま、探索だけを Ruum に。",
+    subtitle: "1 つのバイナリに GUI、SSH スキャナー、Watchdog、stdio MCP サーバーを内蔵。",
     downloadPageBtn: "全インストーラーを見る",
     changelogBtn: "変更履歴を読む",
-  },
-  support: {
-    eyebrow: "OPEN SOURCE · GPL-3.0",
-    title: "コーヒーを一杯おごる",
-    description:
-      "Ruum がディスクの空き容量の確保や調査時間の短縮に役立ちましたら、コーヒーを一杯おごっていただけると励みになります。",
-    kofiCta: "Ko-fi でコーヒーを一杯おごる",
-    kofiNote: "Ko-fi での単発サポート · Ruum は今後も完全無料・オープンソースです。",
-    wechatTrigger: "",
-    wechatModalTitle: "",
-    wechatHint: "",
-    wechatAlt: "",
-    closeLabel: "閉じる",
+    freeSummaryBadge: "永久無料 · GPL-3.0-ONLY",
+    freeSummaryBody:
+      "本体アプリ、CLI、Docker、SSH、8 ツール MCP、BYOK、ローカル CLI/ACP はすべて無料です。既存の API キーやコーディング Agent があれば、支払う必要はありません。",
+    cloudSummaryBadge: "任意オプション · 買い切りパス",
+    cloudSummaryBody:
+      "設定不要のホスト型 AI を使いたい場合のみ Ruum Cloud AI を選択できます。端末ごとに無料体験 3 回、自動更新なし、Paddle.com による税込価格。",
+    pricingLinkLabel: "料金を見る",
   },
   downloadPage: {
     eyebrow: "配布物と署名検証",
@@ -427,19 +455,25 @@ export const ja: SiteCopy = {
     etymologyTitle: 'なぜ "Ruum" なのか',
     etymologyBody:
       "古ノルド語で「広々とした空間・開放された余白（rúm）」に由来。溜まったビルド成果物やキャッシュを取り除き、ドライブに本来の呼吸空間を取り戻します。",
-    license: "GPL-3.0-only · JsonLee12138 によるオープンソース",
+    license: `GPL-3.0-only · 運営者：${LEGAL_OPERATOR_NAME}（JsonLee12138）`,
+    morNotice:
+      "本体アプリ・CLI は無料オープンソース。任意の Ruum Cloud AI の注文は Paddle.com（Merchant of Record）が処理します。",
     groups: {
       product: "プロダクト",
       community: "オープンソース",
+      legal: "法的情報",
       contact: "お問い合わせ",
     },
     links: {
       github: "GitHub",
       releases: "Releases",
       issues: "Issues",
+      pricing: "料金",
       download: "ダウンロード",
       changelog: "変更履歴",
-      support: "支援",
+      terms: "利用規約",
+      privacy: "プライバシーポリシー",
+      refund: "返金ポリシー",
       email: "メール",
       discord: "Discord コミュニティ",
     },
