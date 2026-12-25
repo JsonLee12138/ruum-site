@@ -7,7 +7,6 @@ import McpShowcase from './McpShowcase';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import SupportSection from './SupportSection.astro';
 
 interface Props {
   locale: Locale;
@@ -16,6 +15,7 @@ interface Props {
 const { locale } = Astro.props;
 const copy = getCopy(locale);
 const latestTag = releasesData.stable?.tag ?? 'v0.2.2';
+const pricingHref = localePath(locale, 'pricing');
 const downloadHref = localePath(locale, 'download');
 const changelogHref = localePath(locale, 'changelog');
 
@@ -358,6 +358,9 @@ const CATEGORY_SWATCHES = [
             <a href={downloadHref} class="btn-primary px-5 py-2.5 text-[13.5px] no-underline">
               {copy.installBand.downloadPageBtn}
             </a>
+            <a href={pricingHref} class="btn-secondary px-4 py-2.5 text-[13.5px] no-underline">
+              {copy.nav.pricing}
+            </a>
             <a href={changelogHref} class="btn-secondary px-4 py-2.5 text-[13.5px] no-underline">
               {copy.installBand.changelogBtn}
             </a>
@@ -367,8 +370,6 @@ const CATEGORY_SWATCHES = [
         <InstallBar client:visible copy={copy.installBar} downloadHref={downloadHref} />
       </div>
     </section>
-
-    <SupportSection locale={locale} variant="section" />
   </main>
 
   <Footer locale={locale} subpath="" />

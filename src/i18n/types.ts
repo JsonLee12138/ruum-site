@@ -39,9 +39,9 @@ export interface SiteCopy {
     home: string;
     capabilities: string;
     safety: string;
+    pricing: string;
     download: string;
     changelog: string;
-    support: string;
     installCta: string;
     themeToDark: string;
     themeToLight: string;
@@ -218,18 +218,6 @@ export interface SiteCopy {
     downloadPageBtn: string;
     changelogBtn: string;
   };
-  support: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    kofiCta: string;
-    kofiNote: string;
-    wechatTrigger: string;
-    wechatModalTitle: string;
-    wechatHint: string;
-    wechatAlt: string;
-    closeLabel: string;
-  };
   downloadPage: {
     eyebrow: string;
     title: string;
@@ -288,18 +276,23 @@ export interface SiteCopy {
     etymologyTitle: string;
     etymologyBody: string;
     license: string;
+    morNotice: string;
     groups: {
       product: string;
       community: string;
+      legal: string;
       contact: string;
     };
     links: {
       github: string;
       releases: string;
       issues: string;
+      pricing: string;
       download: string;
       changelog: string;
-      support: string;
+      terms: string;
+      privacy: string;
+      refund: string;
       email: string;
       discord: string;
     };

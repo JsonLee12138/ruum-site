@@ -1,3 +1,4 @@
+import { LEGAL_OPERATOR_NAME } from "./legal/constants.ts";
 import type { SiteCopy } from "./types";
 
 export const en: SiteCopy = {
@@ -5,11 +6,10 @@ export const en: SiteCopy = {
   localeLabel: "EN",
   htmlLang: "en",
   meta: {
-    homeTitle:
-      "Ruum — Free Open-Source Disk Space Analyzer & AI Disk Cleanup (Mac, Windows, Linux)",
+    homeTitle: "Ruum — Open-Source Disk Space Analyzer & AI Disk Cleanup (Mac, Windows, Linux)",
     homeDescription:
-      "Ruum is a free, open-source treemap disk space analyzer and AI disk cleanup tool for macOS, Windows (fast NTFS MFT), and Linux. Visualize large files, dev caches, Docker, and SSH servers safely with built-in MCP.",
-    downloadTitle: "Download Ruum — Free Disk Space Analyzer for macOS, Windows & Linux",
+      "Ruum is an open-source (GPL-3.0-only) treemap disk space analyzer and AI disk cleanup tool for macOS, Windows (fast NTFS MFT), and Linux. Inspect large files, dev caches, Docker, and SSH hosts — optional Ruum Cloud AI available separately.",
+    downloadTitle: "Download Ruum — Free Open-Source Disk Space Analyzer (macOS, Windows, Linux)",
     downloadDescription:
       "Download Ruum desktop installers and headless server CLI for macOS (Apple Silicon & Intel), Windows, and Linux — verified with SHA-256 checksums and Sigstore build provenance.",
     changelogTitle: "Ruum Changelog — Disk Space Analyzer & AI Cleanup Release History",
@@ -18,15 +18,15 @@ export const en: SiteCopy = {
     keywords:
       "Ruum, ruum, disk space analyzer, AI disk cleanup, disk cleanup tool, mac disk space analyzer, windows disk analyzer, linux disk usage gui, docker disk cleanup, ssh disk space analyzer, MCP disk server, find large files, node_modules cleanup, open source",
     ogImageAlt:
-      "Ruum — Free open-source disk space analyzer and AI disk cleanup tool for macOS, Windows, and Linux",
+      "Ruum — Open-source disk space analyzer and AI disk cleanup tool for macOS, Windows, and Linux",
     applicationSubCategory: "Disk Space Analyzer & AI Disk Cleanup Tool",
     alternateNames: ["ruum", "Ruum Disk Space Analyzer", "Ruum AI Disk Cleanup"],
     featureList: [
-      "Visual treemap disk space analyzer for macOS, Windows (fast NTFS MFT direct read), and Linux",
-      "O(1) AI Watchdog daemon and 8-tool stdio MCP server with human confirmation gates",
+      "Visual treemap disk space analyzer for macOS, Windows (fast NTFS MFT direct read), and Linux with Cmd/Ctrl+F search",
+      "O(1) AI Watchdog daemon, Ruum Cloud AI, BYOK (OpenAI/Anthropic/Gemini), local CLI/ACP agents & 8-tool stdio MCP server",
       "Docker Space Explorer with core-level Protected Read-only lock for Local Volumes",
       "Zero-sudo remote SSH disk diagnostics using checksum-verified static musl streaming",
-      "Instant developer cache detection for node_modules, Xcode, Cargo, and build outputs",
+      "Native package-manager cache cleanup (pnpm, uv, npm, pip, go, bun) with tool-home protection",
       "Trash-first Rust safety guardrails with OS/mount refusal and hook-free Git checks",
     ],
   },
@@ -34,9 +34,9 @@ export const en: SiteCopy = {
     home: "Home",
     capabilities: "Capabilities",
     safety: "Safety",
+    pricing: "Pricing",
     download: "Download",
     changelog: "Changelog",
-    support: "Sponsor",
     installCta: "Install",
     themeToDark: "Switch to Obsidian dark theme",
     themeToLight: "Switch to Warm Paper light theme",
@@ -46,10 +46,10 @@ export const en: SiteCopy = {
   hero: {
     eyebrowPrefix: "Rust + GPUI",
     eyebrowTech: "macOS · Linux · Windows · GPL-3.0",
-    headlineLine1: "Make room on",
-    headlineLine2: "every drive.",
+    headlineLine1: "Agents fill your disk.",
+    headlineLine2: "You decide what goes.",
     subcopy:
-      "Ruum is a free, open-source disk space analyzer and AI disk cleanup tool for macOS, Windows, and Linux. Visualize large files, dev caches, Docker, and remote SSH servers in a fast treemap — nothing is removed until you confirm.",
+      "Execution got cheap, so every repo spawns more worktrees, caches, and Docker layers. Ruum maps what actually fills macOS, Windows, and Linux drives, pairs native Rust guardrails with AI proposals, and pauses before anything is deleted. Core app & CLI stay free (GPL-3.0-only); optional hosted Ruum Cloud AI is billed separately.",
     primaryCta: "Download Ruum",
     secondaryCta: "View on GitHub",
     tourCta: "Quick Start",
@@ -206,10 +206,10 @@ export const en: SiteCopy = {
       eyebrow: "01 · AI Intelligence & MCP",
       title: "Watchdog daemon + 8-tool stdio MCP server.",
       description:
-        "An O(1) background watchdog detects low free space without burning disk I/O, asks your configured AI CLI (Agy, Pi, Codex, or Custom) for candidates, and exposes 8 typed MCP tools with hard human approval gates.",
+        "An O(1) background watchdog checks free space without walking directories, drafts proposals via Ruum Cloud AI, BYOK (OpenAI, Anthropic, Gemini), or local CLI/ACP agents (Claude Code, Codex, Gemini, Cursor, Copilot, OpenCode, Kimi, Qwen, Pi, Custom), and exposes 8 typed MCP tools behind human confirmation gates.",
       bullets: [
         "OS-native daemon: launchd (macOS), systemd --user (Linux), zero-UAC Run key (Windows)",
-        "AI proposals always open a standalone Confirm Cleanup dialog with Git dirty warnings",
+        "AI proposals always pause at a standalone Confirm Cleanup dialog with Git dirty warnings",
         "Mutating MCP tools fail closed without desktop checkbox approval + OS Touch ID auth",
       ],
       modeStandard: "Standard (GUI-gated)",
@@ -277,9 +277,9 @@ export const en: SiteCopy = {
       description:
         "Rendered natively in Rust with GPUI. Tile area maps to real allocated disk blocks (plus NTFS MFT direct read on Windows), while diagonal hatching lets you spot safe cleanups instantly.",
       bullets: [
-        "Memoized widening from ~ to / reuses scanned subtrees without re-walking",
-        "Hardlink deduplication counts shared inodes once during bottom-up aggregation",
-        "Live free-space projection meter prevents double-counting nested marks",
+        "Inline Explore search (Cmd/Ctrl+F with CJK IME) plus memoized widening from ~ to /",
+        "Native cache cleanup (pnpm, uv, npm, pip, go, bun) while protecting tool-home directories",
+        "Hardlink inode deduplication and live free-space projection without double-counting",
       ],
       legendTitle: "Category Colour Map",
       hatchCaption:
@@ -344,24 +344,11 @@ export const en: SiteCopy = {
   },
   installBand: {
     eyebrow: "Ready in 15 seconds",
-    title: "Reclaim disk space on local drives and remote servers.",
+    title: "Keep local judgment sharp. Let Ruum do the digging.",
     subtitle:
-      "Single binary with desktop GUI, SSH scanner, Watchdog daemon, and stdio MCP server built in.",
+      "One binary with desktop GUI, SSH scanner, Watchdog daemon, and stdio MCP server. Core app & BYOK are free (GPL-3.0-only); optional Ruum Cloud AI is billed separately.",
     downloadPageBtn: "Browse all installers",
     changelogBtn: "Read changelog",
-  },
-  support: {
-    eyebrow: "OPEN SOURCE · GPL-3.0",
-    title: "Buy Me a Coffee",
-    description:
-      "If Ruum helped you reclaim disk space or saved you time, consider buying me a coffee — your support helps keep the project going.",
-    kofiCta: "Buy me a coffee on Ko-fi",
-    kofiNote: "One-time tip via Ko-fi · Ruum remains 100% free and open source.",
-    wechatTrigger: "",
-    wechatModalTitle: "",
-    wechatHint: "",
-    wechatAlt: "",
-    closeLabel: "Close",
   },
   downloadPage: {
     eyebrow: "Distributions & Verification",
@@ -426,19 +413,25 @@ export const en: SiteCopy = {
     etymologyTitle: 'Why "Ruum"?',
     etymologyBody:
       "From the Old Norse sense of spaciousness and open room (rúm) — built to clear forgotten caches and artifacts so every drive has open breathing room again.",
-    license: "GPL-3.0-only · Built by JsonLee12138",
+    license: `GPL-3.0-only · Operated by ${LEGAL_OPERATOR_NAME} (JsonLee12138)`,
+    morNotice:
+      "Core desktop app & CLI are free and open source. Optional Ruum Cloud AI orders are processed by Paddle.com (Merchant of Record).",
     groups: {
       product: "Product",
       community: "Open Source",
+      legal: "Legal",
       contact: "Contact",
     },
     links: {
       github: "GitHub",
       releases: "Releases",
       issues: "Issues",
+      pricing: "Pricing",
       download: "Download",
       changelog: "Changelog",
-      support: "Sponsor",
+      terms: "Terms of Service",
+      privacy: "Privacy Policy",
+      refund: "Refund Policy",
       email: "Email",
       discord: "Discord Community",
     },

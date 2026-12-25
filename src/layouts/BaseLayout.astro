@@ -60,12 +60,30 @@ const softwareJsonLd = {
     name: 'JsonLee12138',
     url: 'https://github.com/JsonLee12138',
   },
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'Ruum Open Source (GPL-3.0-only)',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    {
+      '@type': 'AggregateOffer',
+      name: 'Ruum Cloud Pro Pass (One-Time, Tax-Inclusive)',
+      lowPrice: '2.99',
+      highPrice: '18.99',
+      priceCurrency: 'USD',
+      offerCount: '3',
+      url: `${siteOrigin}${localePath(locale, 'pricing')}`,
+    },
+  ],
 };
+
+const skipAutoLocaleRedirect =
+  subpath === 'pricing' ||
+  subpath === 'terms' ||
+  subpath === 'privacy' ||
+  subpath === 'refund';
 
 const jsonLdGraph = {
   '@context': 'https://schema.org',
@@ -135,13 +153,13 @@ const jsonLdGraph = {
     </script>
 
     {
-      locale === 'en' && (
+      locale === 'en' && !skipAutoLocaleRedirect && (
         <script is:inline define:vars={{ supportedLocales: LOCALES }}>
           (function () {
             try {
               if (navigator.webdriver) return;
               if (
-                /bot|crawl|spider|slurp|bingpreview|mediapartners|lighthouse|headlesschrome/i.test(
+                /bot|crawl|spider|slurp|bingpreview|mediapartners|lighthouse|headlesschrome|paddle/i.test(
                   navigator.userAgent || '',
                 )
               )
