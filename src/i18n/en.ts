@@ -49,7 +49,7 @@ export const en: SiteCopy = {
     headlineLine1: "Agents fill your disk.",
     headlineLine2: "You decide what goes.",
     subcopy:
-      "Execution got cheap, so every repo spawns more worktrees, caches, and Docker layers. Ruum maps what actually fills macOS, Windows, and Linux drives, pairs native Rust guardrails with AI proposals, and pauses before anything is deleted. Core app & CLI stay free (GPL-3.0-only); optional hosted Ruum Cloud AI is billed separately.",
+      "Execution got cheap, so every repo spawns more worktrees, caches, and Docker layers. Ruum maps what actually fills macOS, Windows, and Linux drives, pairs Rust guardrails with AI proposals, and pauses before anything is deleted.",
     primaryCta: "Download Ruum",
     secondaryCta: "View on GitHub",
     tourCta: "Quick Start",
@@ -198,15 +198,15 @@ export const en: SiteCopy = {
     },
   },
   capabilities: {
-    sectionEyebrow: "Four Core Pillars",
-    sectionTitle: "Built for AI-era workstations and production servers.",
+    sectionEyebrow: "Why Not Just rm -rf or docker prune?",
+    sectionTitle: "Deleting files is cheap. Knowing what is safe is the bottleneck.",
     sectionSubtitle:
-      "Every capability is engineered to make multi-gigabyte storage bottlenecks immediately legible — without risking uncommitted code, Docker volumes, or wrong SSH hosts.",
+      "You could ask a coding agent to run du and clean your drive, or run docker system prune -a. One wrong call wipes an unpushed Git worktree, a local Postgres volume, or PNPM_HOME. Ruum puts real Rust guardrails between inspection and removal.",
     aiMcp: {
       eyebrow: "01 · AI Intelligence & MCP",
       title: "Watchdog daemon + 8-tool stdio MCP server.",
       description:
-        "An O(1) background watchdog checks free space without walking directories, drafts proposals via Ruum Cloud AI, BYOK (OpenAI, Anthropic, Gemini), or local CLI/ACP agents (Claude Code, Codex, Gemini, Cursor, Copilot, OpenCode, Kimi, Qwen, Pi, Custom), and exposes 8 typed MCP tools behind human confirmation gates.",
+        "An O(1) background watchdog monitors free space without walking directories. When space runs low, it drafts proposals via Ruum Cloud AI, your own API key (BYOK), or the local CLI/ACP agent already in your terminal (Claude Code, Codex, Cursor, and more) — alongside 8 typed stdio MCP tools behind human confirmation gates.",
       bullets: [
         "OS-native daemon: launchd (macOS), systemd --user (Linux), zero-UAC Run key (Windows)",
         "AI proposals always pause at a standalone Confirm Cleanup dialog with Git dirty warnings",
@@ -220,6 +220,36 @@ export const en: SiteCopy = {
       toolCol: "Tool",
       scopeCol: "Scope",
       guardCol: "Safety Boundary",
+      footerSpec: "Headless stdio MCP · zero GUI startup",
+      humanGatedBadge: "Human-gated",
+      tools: {
+        list_volumes: { scope: "Local / SSH", guard: "Read-only mount probe; zero file walk" },
+        scan_directory: { scope: "Local / SSH", guard: "Read-only scan; cached in session" },
+        inspect_subtree: {
+          scope: "Local / SSH",
+          guard: "Read-only tree lookup & substring search",
+        },
+        find_reclaimable: {
+          scope: "Local / SSH",
+          guard: "Heuristics: caches, build dirs, stale worktrees",
+        },
+        check_git_safety: {
+          scope: "Local only",
+          guard: "Hook-free Git status; rejects ssh_host",
+        },
+        plan_removal: {
+          scope: "Local / SSH",
+          guard: "Dry-run against safety guards; never deletes",
+        },
+        trash_paths: {
+          scope: "Local / SSH",
+          guard: "GUI Confirm Cleanup checkbox approval required",
+        },
+        delete_permanently: {
+          scope: "Local only",
+          guard: "GUI approval + OS native auth (Touch ID)",
+        },
+      },
     },
     ssh: {
       eyebrow: "02 · Remote SSH Diagnostics",
@@ -284,6 +314,7 @@ export const en: SiteCopy = {
       legendTitle: "Category Colour Map",
       hatchCaption:
         "45° Hatch = Reclaimable node_modules, Xcode / Cargo build cache, worktrees, or package stores",
+      categoryCountLabel: "10 categories",
       categories: [
         "Code",
         "Agent scratch",
@@ -345,10 +376,16 @@ export const en: SiteCopy = {
   installBand: {
     eyebrow: "Ready in 15 seconds",
     title: "Keep local judgment sharp. Let Ruum do the digging.",
-    subtitle:
-      "One binary with desktop GUI, SSH scanner, Watchdog daemon, and stdio MCP server. Core app & BYOK are free (GPL-3.0-only); optional Ruum Cloud AI is billed separately.",
+    subtitle: "One binary with desktop GUI, SSH scanner, Watchdog daemon, and stdio MCP server.",
     downloadPageBtn: "Browse all installers",
     changelogBtn: "Read changelog",
+    freeSummaryBadge: "FREE FOREVER · GPL-3.0-ONLY",
+    freeSummaryBody:
+      "Desktop app, CLI, Docker, SSH, 8-tool MCP, BYOK, and local CLI/ACP agents cost $0. Already have an API key or coding agent? You don't need to pay us a cent.",
+    cloudSummaryBadge: "OPTIONAL · ONE-TIME PASS",
+    cloudSummaryBody:
+      "Ruum Cloud AI exists only if you want zero-config hosted routing — 3 free trials per device, no auto-renewal, tax-inclusive via Paddle.com.",
+    pricingLinkLabel: "See pricing",
   },
   downloadPage: {
     eyebrow: "Distributions & Verification",

@@ -18,6 +18,7 @@ export const zhPricing: PricingCopy = {
     label: "计价地区与币种",
     paddleHint: "海外订单结账、发票与全球税费（VAT / Sales Tax / JCT）由 Paddle.com（MoR）处理。",
     alipayHint: "中国大陆地区支持支付宝一次性购买，价格已含税费。",
+    autoRegionHint: "已按当前地区自动展示含税价格，最终结算币种以 Ruum 应用内结账页为准。",
     taxInclusiveBadge: "已含税",
   },
   freeCard: {

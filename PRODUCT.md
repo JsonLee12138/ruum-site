@@ -30,7 +30,7 @@ The core desktop app, CLI (`ruum`), 8-tool stdio MCP server, BYOK Direct API (Op
 
 - Current site surfaces (7 routes mirrored across `/`, `/zh/`, `/ja/`, `/ko/` = 28 static pages):
   - `/` — Landing & 4-workspace interactive sandbox
-  - `/pricing/` — Transparent Open Source `$0` vs. optional Ruum Cloud Pro Pass (one-time, tax-inclusive; `en`/`ja`/`ko` show Paddle 5 currencies USD/EUR/GBP/JPY/KRW; `zh` defaults to Mainland China Alipay CNY with toggle to Paddle 5 currencies)
+  - `/pricing/` — Transparent Open Source `$0` vs. optional Ruum Cloud Pro Pass (one-time, tax-inclusive; displays a single auto-detected region via Cloudflare edge IP + system timezone with China Mainland VPN-aware CNY, falling back to `USD` when no region can be detected)
   - `/download/` — OS-detected Download & Verification Center
   - `/changelog/` — Release History synced from `JsonLee12138/Ruum`
   - `/terms/` — Terms of Service (incl. Paddle.com Merchant of Record disclosure)

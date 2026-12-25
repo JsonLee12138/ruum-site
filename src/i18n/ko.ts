@@ -48,7 +48,7 @@ export const ko: SiteCopy = {
     headlineLine1: "에이전트가 채운 디스크,",
     headlineLine2: "삭제는 당신이 결정합니다.",
     subcopy:
-      "코드 생성이 싸지면서 worktree, 빌드 캐시, Docker 레이어가 드라이브를 더 빨리 채웁니다. Ruum은 macOS, Windows, Linux의 실제 점유율을 보여 주고 AI 제안을 승인 창에서 멈춥니다. 핵심 앱과 CLI는 무료 오픈소스(GPL-3.0-only)이며, 선택형 Ruum Cloud AI만 별도 과금됩니다.",
+      "코드 생성이 싸지면서 worktree, 빌드 캐시, Docker 레이어가 드라이브를 더 빨리 채웁니다. Ruum은 macOS, Windows, Linux의 실제 점유율을 보여 주고, Rust 안전 경계와 승인 창 앞에서 AI 제안을 멈춥니다.",
     primaryCta: "Ruum 다운로드",
     secondaryCta: "GitHub 보기",
     tourCta: "빠른 시작",
@@ -197,15 +197,15 @@ export const ko: SiteCopy = {
     },
   },
   capabilities: {
-    sectionEyebrow: "4가지 핵심 경쟁력",
-    sectionTitle: "AI 시대 워크스테이션과 프로덕션 서버를 위한 설계.",
+    sectionEyebrow: "왜 Agent나 docker prune에 바로 맡기면 안 될까요?",
+    sectionTitle: "삭제 자체는 쉽습니다. 무엇이 안전한지 판단하는 일이 병목입니다.",
     sectionSubtitle:
-      "수백 GB의 숨은 캐시, Docker 빌드 레이어, 원격 서버 병목을 즉시 드러내면서도 Rust 기반 안전 가드로 코드와 볼륨을 보호합니다.",
+      "코딩 Agent에게 du와 정리를 맡기거나 docker system prune -a를 실행하는 건 간단합니다. 하지만 한 번의 오판으로 푸시하지 않은 Git worktree, 로컬 Postgres 볼륨, PNPM_HOME까지 날아갈 수 있습니다. Ruum은 분석과 삭제 사이에 Rust 안전 경계를 세웁니다.",
     aiMcp: {
       eyebrow: "01 · AI 인텔리전스 & MCP",
       title: "O(1) 워치독 데몬 + 8개 도구의 stdio MCP 서버.",
       description:
-        "디스크 I/O 낭비 없이 여유 공간을 감시하고, 공간이 부족하면 Ruum Cloud AI, BYOK(OpenAI / Anthropic / Gemini) 또는 로컬 CLI/ACP(Claude Code, Codex, Gemini, Cursor, Copilot, OpenCode, Kimi, Qwen, Pi, Custom)로 정리 제안을 생성합니다. 8개 MCP 도구도 내장했습니다.",
+        "디렉터리 탐색 없는 O(1) 백그라운드 워치독이 여유 공간을 감시합니다. 용량이 부족하면 Ruum Cloud AI, 개인 API 키(BYOK), 또는 터미널의 로컬 CLI/ACP(Claude Code, Codex, Cursor 등)로 정리 제안을 만들고, 승인 게이트가 적용된 8개의 stdio MCP 도구를 제공합니다.",
       bullets: [
         "OS 네이티브 상주: launchd (macOS), systemd --user (Linux), 무UAC Run (Windows)",
         "AI 제안은 Git 상태 경고가 포함된 독립 확인 창에서 사용자가 직접 체크 후 실행",
@@ -219,6 +219,27 @@ export const ko: SiteCopy = {
       toolCol: "도구명",
       scopeCol: "범위",
       guardCol: "안전 경계",
+      footerSpec: "헤드리스 stdio MCP · GUI 실행 불필요",
+      humanGatedBadge: "사용자 승인 필수",
+      tools: {
+        list_volumes: { scope: "로컬 / SSH", guard: "읽기 전용 마운트 확인 · 파일 탐색 없음" },
+        scan_directory: { scope: "로컬 / SSH", guard: "읽기 전용 스캔 · 세션 내 캐시 유지" },
+        inspect_subtree: { scope: "로컬 / SSH", guard: "읽기 전용 트리 조회 및 문자열 검색" },
+        find_reclaimable: {
+          scope: "로컬 / SSH",
+          guard: "캐시·빌드 폴더·오래된 worktree 휴리스틱 탐지",
+        },
+        check_git_safety: { scope: "로컬 전용", guard: "훅리스 Git 상태 검사 (ssh_host 차단)" },
+        plan_removal: { scope: "로컬 / SSH", guard: "안전 가드 사전 검증 전용 · 실제 삭제 없음" },
+        trash_paths: {
+          scope: "로컬 / SSH",
+          guard: "데스크톱 Confirm Cleanup 체크박스 승인 필수",
+        },
+        delete_permanently: {
+          scope: "로컬 전용",
+          guard: "GUI 승인 + Touch ID 등 OS 네이티브 인증",
+        },
+      },
     },
     ssh: {
       eyebrow: "02 · 원격 SSH 진단",
@@ -283,6 +304,7 @@ export const ko: SiteCopy = {
       legendTitle: "카테고리 시맨틱 팔레트",
       hatchCaption:
         "45° 빗금 = 재생성 가능한 node_modules, Xcode / Cargo 빌드 캐시, worktree, 패키지 저장소",
+      categoryCountLabel: "10개 카테고리",
       categories: [
         "코드",
         "Agent 임시",
@@ -344,10 +366,16 @@ export const ko: SiteCopy = {
   installBand: {
     eyebrow: "15초 만에 시작하기",
     title: "판단은 직접, 탐색은 Ruum에 맡기세요.",
-    subtitle:
-      "단일 바이너리에 GUI, SSH 스캐너, 워치독, stdio MCP 서버가 통합되어 있습니다. 핵심 앱과 BYOK는 무료(GPL-3.0-only)이며, 선택형 Ruum Cloud AI만 별도 과금됩니다.",
+    subtitle: "단일 바이너리에 GUI, SSH 스캐너, 워치독, stdio MCP 서버가 통합되어 있습니다.",
     downloadPageBtn: "전체 설치 파일 보기",
     changelogBtn: "변경 로그 보기",
+    freeSummaryBadge: "영구 무료 · GPL-3.0-ONLY",
+    freeSummaryBody:
+      "데스크톱 앱, CLI, Docker, SSH, 8개 도구 MCP, BYOK, 로컬 CLI/ACP는 모두 무료입니다. 이미 API 키나 로컬 코딩 Agent가 있다면 한 푼도 낼 필요가 없습니다.",
+    cloudSummaryBadge: "선택형 옵션 · 일회성 패스",
+    cloudSummaryBody:
+      "키 관리 없이 바로 쓰는 호스팅 AI가 필요할 때만 Ruum Cloud AI를 선택하세요. 기기당 3회 무료 체험, 자동 갱신 없음, Paddle.com 세금 포함가.",
+    pricingLinkLabel: "요금 보기",
   },
   downloadPage: {
     eyebrow: "배포 및 무결성 검증",

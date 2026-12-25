@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import type { Locale } from "../i18n/types";
-import {
-  getAvailableCurrencies,
-  getDefaultCurrency,
-  PRICING_BY_CURRENCY,
-  type PricingCurrencyCode,
-} from "../i18n/pricing-data";
+import { PRICING_BY_CURRENCY, type PricingCurrencyCode } from "../i18n/pricing-data";
 import type { PricingCopy } from "../i18n/pricing";
+import {
+  FALLBACK_CURRENCY,
+  isAutomatedUserAgent,
+  normalizeCountryCode,
+  resolvePricingCurrency,
+} from "../lib/pricing-region";
 
 interface PricingTiersProps {
   locale: Locale;
@@ -15,57 +16,113 @@ interface PricingTiersProps {
   downloadHref: string;
 }
 
+const REGION_CACHE_KEY = "ruum-region-country-v1";
+const REGION_FETCH_TIMEOUT_MS = 2000;
+
+function readBrowserTimeZone(): string | null {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+  } catch {
+    return null;
+  }
+}
+
+function readBrowserLanguages(): readonly string[] {
+  if (typeof navigator === "undefined") {
+    return [];
+  }
+  if (Array.isArray(navigator.languages) && navigator.languages.length > 0) {
+    return navigator.languages;
+  }
+  return navigator.language ? [navigator.language] : [];
+}
+
+function readCachedCountry(): { hit: boolean; country: string | null } {
+  try {
+    const raw = window.sessionStorage.getItem(REGION_CACHE_KEY);
+    if (!raw) {
+      return { hit: false, country: null };
+    }
+    const parsed = JSON.parse(raw) as { country?: unknown } | null;
+    if (parsed && typeof parsed === "object" && "country" in parsed) {
+      return { hit: true, country: normalizeCountryCode(parsed.country) };
+    }
+  } catch {
+    // Ignore storage access or parse errors
+  }
+  return { hit: false, country: null };
+}
+
+function writeCachedCountry(country: string | null): void {
+  try {
+    window.sessionStorage.setItem(REGION_CACHE_KEY, JSON.stringify({ country }));
+  } catch {
+    // Ignore storage quota or privacy-mode errors
+  }
+}
+
 export default function PricingTiers({ locale, copy, downloadHref }: PricingTiersProps) {
-  const availableCurrencies = getAvailableCurrencies(locale);
-  const [currency, setCurrency] = useState<PricingCurrencyCode>(() => getDefaultCurrency(locale));
+  const [currency, setCurrency] = useState<PricingCurrencyCode>(FALLBACK_CURRENCY);
+
+  useEffect(() => {
+    if (isAutomatedUserAgent(navigator.userAgent, navigator.webdriver)) {
+      return;
+    }
+
+    const timeZone = readBrowserTimeZone();
+    const languages = readBrowserLanguages();
+    const cached = readCachedCountry();
+
+    if (cached.hit) {
+      setCurrency(resolvePricingCurrency({ ipCountry: cached.country, timeZone, languages }));
+      return;
+    }
+
+    let mounted = true;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), REGION_FETCH_TIMEOUT_MS);
+
+    fetch("/api/region.json", {
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Region endpoint returned ${response.status}`);
+        }
+        const payload = (await response.json()) as { country?: unknown } | null;
+        return normalizeCountryCode(payload?.country);
+      })
+      .then((country) => {
+        writeCachedCountry(country);
+        if (mounted) {
+          setCurrency(resolvePricingCurrency({ ipCountry: country, timeZone, languages }));
+        }
+      })
+      .catch(() => {
+        if (mounted) {
+          setCurrency(resolvePricingCurrency({ ipCountry: null, timeZone, languages }));
+        }
+      })
+      .finally(() => {
+        window.clearTimeout(timeoutId);
+      });
+
+    return () => {
+      mounted = false;
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, []);
+
   const activeConfig = PRICING_BY_CURRENCY[currency];
+  const regionNote =
+    activeConfig.channel === "alipay"
+      ? copy.currencySelector.alipayHint || copy.currencySelector.autoRegionHint
+      : copy.currencySelector.paddleHint;
 
   return (
     <div className="space-y-8">
-      {/* Currency / Region Switcher */}
-      <div className="slab p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-            {copy.currencySelector.label}
-          </div>
-          <p className="text-[13px] text-ink-secondary m-0">
-            {activeConfig.channel === "alipay"
-              ? copy.currencySelector.alipayHint
-              : copy.currencySelector.paddleHint}
-          </p>
-        </div>
-
-        <div
-          className="flex flex-wrap items-center gap-1.5"
-          role="tablist"
-          aria-label={copy.currencySelector.label}
-        >
-          {availableCurrencies.map((code) => {
-            const cfg = PRICING_BY_CURRENCY[code];
-            const isActive = code === currency;
-            return (
-              <button
-                key={code}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setCurrency(code)}
-                className={`inline-flex items-center gap-1.5 rounded-[2px] px-2.5 py-1.5 text-[12px] font-mono transition-colors cursor-pointer ${
-                  isActive
-                    ? "bg-amber-fill text-amber-on border border-amber-fill font-semibold"
-                    : "bg-canvas text-ink-secondary border border-hairline hover:border-strong hover:text-ink"
-                }`}
-              >
-                <span>{code}</span>
-                <span className="hidden sm:inline font-sans text-[11px] opacity-85">
-                  {cfg.regionLabel[locale]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
       {/* Main Free + Pro Pass Grid */}
       <div className="grid gap-6 lg:grid-cols-[0.88fr_1.42fr] lg:items-stretch">
         {/* Free / Open Source */}
@@ -116,7 +173,7 @@ export default function PricingTiers({ locale, copy, downloadHref }: PricingTier
               <div className="flex flex-wrap items-center gap-2">
                 <span className="badge-mono text-amber">{copy.proSection.badge}</span>
                 <span className="badge-mono">{copy.currencySelector.taxInclusiveBadge}</span>
-                <span className="badge-mono">{activeConfig.regionLabel[locale]}</span>
+                <span className="badge-mono">{`${activeConfig.regionLabel[locale]} · ${activeConfig.code}`}</span>
               </div>
               <h2 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-ink m-0">
                 {copy.proSection.title}
@@ -204,6 +261,12 @@ export default function PricingTiers({ locale, copy, downloadHref }: PricingTier
             </a>
             <p className="font-mono text-[11px] leading-relaxed text-ink-muted m-0 text-center">
               {copy.proSection.ctaSubnote}
+            </p>
+            <p className="text-[11.5px] leading-relaxed text-ink-muted m-0 text-center">
+              {regionNote}
+              {regionNote !== copy.currencySelector.autoRegionHint
+                ? ` ${copy.currencySelector.autoRegionHint}`
+                : ""}
             </p>
           </div>
         </article>

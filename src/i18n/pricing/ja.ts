@@ -18,6 +18,8 @@ export const jaPricing: PricingCopy = {
     label: "地域・通貨",
     paddleHint: "決済・領収書・消費税 / VAT / Sales Tax の処理は Paddle.com（MoR）が担当します。",
     alipayHint: "",
+    autoRegionHint:
+      "検出された地域に合わせた税込価格を表示しています。最終的な決済通貨は Ruum アプリ内のチェックアウトで確認できます。",
     taxInclusiveBadge: "税込",
   },
   freeCard: {

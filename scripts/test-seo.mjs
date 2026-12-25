@@ -154,6 +154,49 @@ test("4-locale SEO contract fields are defined and non-empty", () => {
     assertNonEmptyString(copy.footer.links.pricing, `${locale}.footer.links.pricing`);
     assertNonEmptyString(copy.footer.links.terms, `${locale}.footer.links.terms`);
     assertNonEmptyString(copy.footer.links.privacy, `${locale}.footer.links.privacy`);
+    assertNonEmptyString(
+      copy.capabilities.aiMcp.footerSpec,
+      `${locale}.capabilities.aiMcp.footerSpec`,
+    );
+    assertNonEmptyString(
+      copy.capabilities.aiMcp.humanGatedBadge,
+      `${locale}.capabilities.aiMcp.humanGatedBadge`,
+    );
+    for (const toolName of [
+      "list_volumes",
+      "scan_directory",
+      "inspect_subtree",
+      "find_reclaimable",
+      "check_git_safety",
+      "plan_removal",
+      "trash_paths",
+      "delete_permanently",
+    ]) {
+      const toolCopy = copy.capabilities.aiMcp.tools[toolName];
+      assertNonEmptyString(toolCopy?.scope, `${locale}.capabilities.aiMcp.tools.${toolName}.scope`);
+      assertNonEmptyString(toolCopy?.guard, `${locale}.capabilities.aiMcp.tools.${toolName}.guard`);
+    }
+    assertNonEmptyString(
+      copy.capabilities.visual.categoryCountLabel,
+      `${locale}.capabilities.visual.categoryCountLabel`,
+    );
+    assertNonEmptyString(
+      copy.installBand.freeSummaryBadge,
+      `${locale}.installBand.freeSummaryBadge`,
+    );
+    assertNonEmptyString(copy.installBand.freeSummaryBody, `${locale}.installBand.freeSummaryBody`);
+    assertNonEmptyString(
+      copy.installBand.cloudSummaryBadge,
+      `${locale}.installBand.cloudSummaryBadge`,
+    );
+    assertNonEmptyString(
+      copy.installBand.cloudSummaryBody,
+      `${locale}.installBand.cloudSummaryBody`,
+    );
+    assertNonEmptyString(
+      copy.installBand.pricingLinkLabel,
+      `${locale}.installBand.pricingLinkLabel`,
+    );
     assertNonEmptyString(copy.footer.links.refund, `${locale}.footer.links.refund`);
   }
 
@@ -331,6 +374,25 @@ test("Source invariants match Ruum branding, alt bindings, JSON-LD, and lazy scr
     baseLayout.includes("paddle/i"),
     "BaseLayout.astro must exempt Paddle user agents from locale auto-redirect",
   );
+
+  const mcpShowcase = readRepoFile("src/components/McpShowcase.tsx");
+  assert.equal(
+    mcpShowcase.includes("Headless stdio MCP · zero GUI startup"),
+    false,
+    "McpShowcase.tsx must not hardcode footer spec in English",
+  );
+  assert.equal(
+    mcpShowcase.includes("Human-gated"),
+    false,
+    "McpShowcase.tsx must not hardcode Human-gated badge in English",
+  );
+
+  const landingPage = readRepoFile("src/components/LandingPage.astro");
+  assert.equal(
+    landingPage.includes(">10 categories<"),
+    false,
+    "LandingPage.astro must not hardcode >10 categories<",
+  );
 });
 
 function resolveBuiltClientDir() {
@@ -458,11 +520,16 @@ test("Built dist/ outputs include llms.txt, JSON-LD @graph, localized metadata, 
       `${prefix}pricing must not contain vague "coming soon" placeholder`,
     );
 
-    if (prefix === "zh/") {
-      assert.ok(pricingHtml.includes("CNY"), "zh/pricing must expose CNY");
-      assert.ok(pricingHtml.includes("¥24.9"), "zh/pricing must show ¥24.9");
-      assert.ok(pricingHtml.includes("USD"), "zh/pricing must also expose USD toggle");
-    } else {
+    assert.equal(
+      pricingHtml.includes('role="tablist"'),
+      false,
+      `${prefix}pricing must not render a manual currency switcher`,
+    );
+    assert.ok(pricingHtml.includes("$2.99"), `${prefix}pricing must default to $2.99`);
+    assert.ok(pricingHtml.includes("$6.99"), `${prefix}pricing must default to $6.99`);
+    assert.ok(pricingHtml.includes("$18.99"), `${prefix}pricing must default to $18.99`);
+
+    if (prefix !== "zh/") {
       assert.equal(
         pricingHtml.includes("Alipay"),
         false,
@@ -476,17 +543,4 @@ test("Built dist/ outputs include llms.txt, JSON-LD @graph, localized metadata, 
       );
     }
   }
-
-  const enPricingHtml = readRepoFile(`${builtDir}/pricing/index.html`);
-  assert.ok(enPricingHtml.includes("$2.99"), "en pricing must include $2.99");
-  assert.ok(enPricingHtml.includes("$6.99"), "en pricing must include $6.99");
-  assert.ok(enPricingHtml.includes("$18.99"), "en pricing must include $18.99");
-  assert.ok(
-    readRepoFile(`${builtDir}/ja/pricing/index.html`).includes("¥2,480"),
-    "ja pricing must default to JPY ¥2,480",
-  );
-  assert.ok(
-    readRepoFile(`${builtDir}/ko/pricing/index.html`).includes("₩22,900"),
-    "ko pricing must default to KRW ₩22,900",
-  );
 });

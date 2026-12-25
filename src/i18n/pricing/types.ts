@@ -27,6 +27,7 @@ export interface PricingCopy {
     label: string;
     paddleHint: string;
     alipayHint: string;
+    autoRegionHint: string;
     taxInclusiveBadge: string;
   };
   freeCard: {

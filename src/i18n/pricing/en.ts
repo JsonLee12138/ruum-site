@@ -23,6 +23,8 @@ export const enPricing: PricingCopy = {
     label: "Billing region & currency",
     paddleHint: "Checkout, invoicing, and VAT / Sales Tax / JCT handled by Paddle.com (MoR).",
     alipayHint: "",
+    autoRegionHint:
+      "Prices are shown in your detected region's tax-inclusive currency. Final billing currency is confirmed at checkout in Ruum.",
     taxInclusiveBadge: "Tax included",
   },
   freeCard: {

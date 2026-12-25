@@ -48,7 +48,7 @@ export const zh: SiteCopy = {
     headlineLine1: "Agent 把盘写满，",
     headlineLine2: "由你决定删什么。",
     subcopy:
-      "生成代码变得越来越便宜，副作用是 Worktree、构建缓存与 Docker 层比以往更快塞满硬盘。Ruum 把 macOS、Windows 与 Linux 的空间真相摊开在眼前，让 AI 提案永远停在确认窗前。核心桌面应用与 CLI 永久免费开源（GPL-3.0-only），可选托管 Ruum Cloud AI 单独计费。",
+      "生成代码变得越来越便宜，副作用是 Worktree、构建缓存与 Docker 层比以往更快塞满硬盘。Ruum 把 macOS、Windows 与 Linux 的空间真相摊开在眼前，用 Rust 护栏兜底，让 AI 提案永远停在确认窗前。",
     primaryCta: "下载 Ruum",
     secondaryCta: "GitHub 仓库",
     tourCta: "快速开始",
@@ -195,15 +195,15 @@ export const zh: SiteCopy = {
     },
   },
   capabilities: {
-    sectionEyebrow: "四大核心优势",
-    sectionTitle: "为 AI 时代开发机与生产服务器而造。",
+    sectionEyebrow: "为什么不直接让 Agent 删，或跑 docker prune？",
+    sectionTitle: "删除本身很便宜，判断「什么能删」才是瓶颈。",
     sectionSubtitle:
-      "把数百 GB 的隐藏占用、Docker 冗余层与远程服务器瓶颈一次性摊开在眼前，同时用 Rust 硬边界守住代码、数据卷与服务器安全。",
+      "你当然可以让编码 Agent 跑一遍 du 顺手清理，或直接敲下 docker system prune -a。但一次误判就可能清空三天没 push 的 Git worktree、本地 Postgres 数据卷，或连带删掉 PNPM_HOME。Ruum 把 Rust 硬边界横在「看见」与「删除」之间。",
     aiMcp: {
       eyebrow: "01 · AI 智能分析与 MCP",
       title: "Watchdog 低开销守护 + 8 工具原生 stdio MCP 服务。",
       description:
-        "O(1) 后台守护进程在不遍历目录的情况下监测容量，可通过 Ruum Cloud AI、自带 API Key（OpenAI / Anthropic / Gemini）或本地 CLI / ACP（Claude Code、Codex、Gemini、Cursor、Copilot、OpenCode、Kimi、Qwen、Pi、Custom）生成提案，并暴露 8 个标准化 MCP 工具。",
+        "O(1) 后台守护进程在不遍历目录的前提下监测容量。空间吃紧时，可通过 Ruum Cloud AI、自带 API Key（BYOK），或终端里现有的本地 CLI / ACP（Claude Code、Codex、Cursor 等）生成提案，并原生暴露 8 个受人工确认门控的 stdio MCP 工具。",
       bullets: [
         "原生系统服务：launchd (macOS)、systemd --user (Linux)、无 UAC 自启 (Windows)",
         "AI 清理建议强制弹出独立 Confirm Cleanup 窗口，并附带 Git 脏状态警告",
@@ -217,6 +217,21 @@ export const zh: SiteCopy = {
       toolCol: "工具名称",
       scopeCol: "作用范围",
       guardCol: "安全边界",
+      footerSpec: "无头 stdio MCP · 无需拉起桌面窗口",
+      humanGatedBadge: "人工强确认",
+      tools: {
+        list_volumes: { scope: "本机 / SSH", guard: "只读挂载探测，零目录遍历" },
+        scan_directory: { scope: "本机 / SSH", guard: "只读扫描，会话内缓存复用" },
+        inspect_subtree: { scope: "本机 / SSH", guard: "只读子树检索与子串搜索" },
+        find_reclaimable: {
+          scope: "本机 / SSH",
+          guard: "启发式识别缓存、构建目录与陈旧 worktree",
+        },
+        check_git_safety: { scope: "仅本机", guard: "免 Hook 只读 Git 状态检查，拒绝 ssh_host" },
+        plan_removal: { scope: "本机 / SSH", guard: "经安全护栏预演校验，绝不执行删除" },
+        trash_paths: { scope: "本机 / SSH", guard: "必须通过桌面 Confirm Cleanup 勾选确认" },
+        delete_permanently: { scope: "仅本机", guard: "桌面勾选确认 + 系统原生鉴权（Touch ID）" },
+      },
     },
     ssh: {
       eyebrow: "02 · 远程 SSH 诊断",
@@ -281,6 +296,7 @@ export const zh: SiteCopy = {
       legendTitle: "分类语义色板",
       hatchCaption:
         "45° 斜纹 = 可安全清理的 node_modules、Xcode / Cargo 构建缓存、Worktree 或包存储",
+      categoryCountLabel: "10 类语义",
       categories: [
         "代码",
         "Agent 临时区",
@@ -340,10 +356,16 @@ export const zh: SiteCopy = {
   installBand: {
     eyebrow: "15 秒极速上手",
     title: "把判断留给自己，把翻找交给 Ruum。",
-    subtitle:
-      "单文件包含桌面界面、SSH 扫描引擎、Watchdog 与 stdio MCP 服务。核心应用与 BYOK 永久免费开源（GPL-3.0-only），可选托管 Ruum Cloud AI 单独计费。",
+    subtitle: "单文件包含桌面界面、SSH 扫描引擎、Watchdog 与 stdio MCP 服务。",
     downloadPageBtn: "查看全部安装包",
     changelogBtn: "查看更新日志",
+    freeSummaryBadge: "永久免费 · GPL-3.0-ONLY",
+    freeSummaryBody:
+      "桌面应用、CLI、Docker、SSH、8 工具 MCP、BYOK 与本地 CLI/ACP 全部免费。如果你已有 API Key 或本地编码 Agent，一分钱都不用花。",
+    cloudSummaryBadge: "可选增值 · 一次性时长 PASS",
+    cloudSummaryBody:
+      "只有不想自己管密钥、想开箱即用托管模型时再按需购买 Ruum Cloud AI——每台设备附赠 3 次免费体验，绝无自动续费，全部含税一口价。",
+    pricingLinkLabel: "查看定价",
   },
   downloadPage: {
     eyebrow: "发行版与校验中心",

@@ -125,23 +125,3 @@ export const PRICING_BY_CURRENCY: Record<PricingCurrencyCode, CurrencyPricingCon
     ],
   },
 };
-
-export function getAvailableCurrencies(locale: Locale): readonly PricingCurrencyCode[] {
-  if (locale === "zh") {
-    return ["CNY", "USD", "EUR", "GBP", "JPY", "KRW"] as const;
-  }
-  return ["USD", "EUR", "GBP", "JPY", "KRW"] as const;
-}
-
-export function getDefaultCurrency(locale: Locale): PricingCurrencyCode {
-  switch (locale) {
-    case "zh":
-      return "CNY";
-    case "ja":
-      return "JPY";
-    case "ko":
-      return "KRW";
-    default:
-      return "USD";
-  }
-}

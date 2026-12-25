@@ -18,6 +18,8 @@ export const koPricing: PricingCopy = {
     label: "지역 및 통화",
     paddleHint: "결제, 영수증 및 VAT / Sales Tax 처리는 Paddle.com(MoR)이 담당합니다.",
     alipayHint: "",
+    autoRegionHint:
+      "감지된 지역에 맞는 세금 포함 가격으로 자동 표시됩니다. 최종 결제 통화는 Ruum 앱 내 결제 화면에서 확정됩니다.",
     taxInclusiveBadge: "세금 포함",
   },
   freeCard: {
