@@ -7,6 +7,7 @@ import {
   FALLBACK_CURRENCY,
   isAutomatedUserAgent,
   normalizeCountryCode,
+  resolveCurrencyFromTimeZone,
   resolvePricingCurrency,
 } from "../lib/pricing-region";
 
@@ -71,6 +72,13 @@ export default function PricingTiers({ locale, copy, downloadHref }: PricingTier
 
     const timeZone = readBrowserTimeZone();
     const languages = readBrowserLanguages();
+    const tzCurrency = resolveCurrencyFromTimeZone(timeZone, languages);
+
+    if (tzCurrency !== null) {
+      setCurrency(tzCurrency);
+      return;
+    }
+
     const cached = readCachedCountry();
 
     if (cached.hit) {

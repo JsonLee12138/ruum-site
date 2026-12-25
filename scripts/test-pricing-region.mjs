@@ -7,6 +7,7 @@ import {
   FALLBACK_CURRENCY,
   isAutomatedUserAgent,
   normalizeCountryCode,
+  resolveCurrencyFromTimeZone,
   resolvePricingCurrency,
 } from "../src/lib/pricing-region.ts";
 
@@ -40,61 +41,50 @@ test("normalizeCountryCode normalizes valid ISO codes and rejects unknown marker
   assert.equal(normalizeCountryCode(123), null);
 });
 
-test("resolvePricingCurrency handles CN VPN override, HK/TW exclusion, IP precedence, and USD fallback", () => {
+test("resolvePricingCurrency prefers system timezone globally, falls back to IP country, then USD", () => {
   assert.equal(FALLBACK_CURRENCY, "USD");
 
-  // China Mainland direct & VPN scenarios
-  assert.equal(
-    resolvePricingCurrency({ ipCountry: "CN", timeZone: "Asia/Shanghai", languages: ["zh-CN"] }),
-    "CNY",
-  );
-  assert.equal(
-    resolvePricingCurrency({
-      ipCountry: "US",
-      timeZone: "Asia/Shanghai",
-      languages: ["zh-CN", "en"],
-    }),
-    "CNY",
-  );
-  assert.equal(
-    resolvePricingCurrency({ ipCountry: "JP", timeZone: "Asia/Shanghai", languages: ["en-US"] }),
-    "CNY",
-  );
+  // Direct timezone helper returns currency immediately or null when disambiguation/fallback needed
+  assert.equal(resolveCurrencyFromTimeZone("Asia/Shanghai", ["zh-CN", "en", "zh"]), "CNY");
+  assert.equal(resolveCurrencyFromTimeZone("Asia/Shanghai", ["zh-HK", "en"]), null);
+  assert.equal(resolveCurrencyFromTimeZone("Asia/Tokyo", ["en-US"]), "JPY");
+  assert.equal(resolveCurrencyFromTimeZone("UTC", ["en-US"]), null);
+  assert.equal(resolveCurrencyFromTimeZone(null, []), null);
+
+  // Mapped timezone wins over conflicting IP (developers on VPNs / proxies)
+  for (const ipCountry of ["CN", "HK", "TW", "US", "JP", "SG"]) {
+    assert.equal(
+      resolvePricingCurrency({
+        ipCountry,
+        timeZone: "Asia/Shanghai",
+        languages: ["zh-CN", "en", "zh"],
+      }),
+      "CNY",
+    );
+  }
   assert.equal(
     resolvePricingCurrency({ ipCountry: "SG", timeZone: "Asia/Urumqi", languages: ["en-US"] }),
     "CNY",
   );
-
-  // HK / TW / MO exclusion despite Windows Asia/Shanghai timezone mapping
   assert.equal(
-    resolvePricingCurrency({ ipCountry: "HK", timeZone: "Asia/Shanghai", languages: ["zh-CN"] }),
-    "USD",
+    resolvePricingCurrency({ ipCountry: "US", timeZone: "Asia/Tokyo", languages: ["en-US"] }),
+    "JPY",
   );
   assert.equal(
-    resolvePricingCurrency({ ipCountry: "TW", timeZone: "Asia/Shanghai", languages: ["zh-TW"] }),
-    "USD",
+    resolvePricingCurrency({ ipCountry: "GB", timeZone: "Asia/Tokyo", languages: ["ja-JP"] }),
+    "JPY",
   );
   assert.equal(
-    resolvePricingCurrency({ ipCountry: "MO", timeZone: "Asia/Shanghai", languages: ["zh-MO"] }),
-    "USD",
+    resolvePricingCurrency({ ipCountry: "US", timeZone: "Asia/Seoul", languages: ["ko-KR"] }),
+    "KRW",
   );
   assert.equal(
-    resolvePricingCurrency({
-      ipCountry: "US",
-      timeZone: "Asia/Shanghai",
-      languages: ["zh-HK", "en"],
-    }),
-    "USD",
+    resolvePricingCurrency({ ipCountry: "US", timeZone: "Europe/London", languages: ["en-GB"] }),
+    "GBP",
   );
   assert.equal(
-    resolvePricingCurrency({ ipCountry: "US", timeZone: "Asia/Shanghai", languages: ["zh-TW"] }),
-    "USD",
-  );
-
-  // Non-CN conflicts prefer IP country to stay aligned with Paddle checkout
-  assert.equal(
-    resolvePricingCurrency({ ipCountry: "CN", timeZone: "UTC", languages: ["en-US"] }),
-    "CNY",
+    resolvePricingCurrency({ ipCountry: "US", timeZone: "Europe/Berlin", languages: ["de-DE"] }),
+    "EUR",
   );
   assert.equal(
     resolvePricingCurrency({
@@ -102,22 +92,58 @@ test("resolvePricingCurrency handles CN VPN override, HK/TW exclusion, IP preced
       timeZone: "America/New_York",
       languages: ["en-US"],
     }),
+    "USD",
+  );
+
+  // Traditional Chinese HK / TW / MO Windows disambiguation falls through to IP / USD
+  assert.equal(
+    resolvePricingCurrency({
+      ipCountry: "HK",
+      timeZone: "Asia/Shanghai",
+      languages: ["zh-HK", "en"],
+    }),
+    "USD",
+  );
+  assert.equal(
+    resolvePricingCurrency({
+      ipCountry: "US",
+      timeZone: "Asia/Shanghai",
+      languages: ["zh-TW"],
+    }),
+    "USD",
+  );
+  assert.equal(
+    resolvePricingCurrency({
+      ipCountry: null,
+      timeZone: "Asia/Shanghai",
+      languages: ["zh-MO"],
+    }),
+    "USD",
+  );
+  assert.equal(
+    resolvePricingCurrency({ ipCountry: "HK", timeZone: "Asia/Hong_Kong", languages: ["zh-CN"] }),
+    "USD",
+  );
+
+  // Unmapped / UTC / missing timezone falls back to IP country
+  assert.equal(
+    resolvePricingCurrency({ ipCountry: "CN", timeZone: "UTC", languages: ["en-US"] }),
+    "CNY",
+  );
+  assert.equal(
+    resolvePricingCurrency({ ipCountry: "GB", timeZone: "UTC", languages: ["en-GB"] }),
     "GBP",
   );
   assert.equal(
-    resolvePricingCurrency({ ipCountry: "DE", timeZone: "Europe/Berlin", languages: ["de-DE"] }),
+    resolvePricingCurrency({ ipCountry: "DE", timeZone: "UTC", languages: ["de-DE"] }),
     "EUR",
   );
   assert.equal(
-    resolvePricingCurrency({ ipCountry: "FR", timeZone: "Europe/Paris", languages: ["fr-FR"] }),
-    "EUR",
-  );
-  assert.equal(
-    resolvePricingCurrency({ ipCountry: "JP", timeZone: "Asia/Tokyo", languages: ["ja-JP"] }),
+    resolvePricingCurrency({ ipCountry: "JP", timeZone: null, languages: ["en-US"] }),
     "JPY",
   );
   assert.equal(
-    resolvePricingCurrency({ ipCountry: "KR", timeZone: "Asia/Seoul", languages: ["ko-KR"] }),
+    resolvePricingCurrency({ ipCountry: "KR", timeZone: "Etc/GMT", languages: ["en-US"] }),
     "KRW",
   );
   assert.equal(
@@ -133,23 +159,7 @@ test("resolvePricingCurrency handles CN VPN override, HK/TW exclusion, IP preced
     "USD",
   );
 
-  // No IP country: fall back to timezone, then USD
-  assert.equal(
-    resolvePricingCurrency({ ipCountry: null, timeZone: "Asia/Shanghai", languages: ["zh-CN"] }),
-    "CNY",
-  );
-  assert.equal(
-    resolvePricingCurrency({ ipCountry: null, timeZone: "Asia/Shanghai", languages: ["zh-HK"] }),
-    "USD",
-  );
-  assert.equal(
-    resolvePricingCurrency({ ipCountry: null, timeZone: "Asia/Tokyo", languages: ["en-US"] }),
-    "JPY",
-  );
-  assert.equal(
-    resolvePricingCurrency({ ipCountry: null, timeZone: "Europe/Paris", languages: ["en-US"] }),
-    "EUR",
-  );
+  // Neither timezone nor IP resolves -> USD fallback
   assert.equal(
     resolvePricingCurrency({ ipCountry: null, timeZone: "UTC", languages: ["en-US"] }),
     "USD",

@@ -9,7 +9,6 @@ export interface RegionDetectionInput {
 }
 
 const UNKNOWN_COUNTRY_CODES = new Set(["XX", "T1"]);
-const HK_TW_MO_COUNTRIES = new Set(["HK", "TW", "MO"]);
 const GBP_COUNTRIES = new Set(["GB", "GG", "JE", "IM"]);
 const EUR_COUNTRIES = new Set([
   "AT",
@@ -234,29 +233,32 @@ export function isAutomatedUserAgent(
   return webdriver === true || AUTOMATED_UA_PATTERN.test(userAgent || "");
 }
 
-export function resolvePricingCurrency(input: RegionDetectionInput): PricingCurrencyCode {
-  const country = normalizeCountryCode(input.ipCountry);
-  const hkTwMoLang = isHkTwMoLanguage(input.languages);
+export function resolveCurrencyFromTimeZone(
+  timeZone?: string | null,
+  languages?: readonly string[] | null,
+): PricingCurrencyCode | null {
+  const tzCurrency = mapTimeZoneToCurrency(timeZone);
+  if (tzCurrency === null) {
+    return null;
+  }
+  // Avoid misclassifying Traditional Chinese Windows HK/TW/MO users whose OS maps UTC+8 to Asia/Shanghai.
+  if (tzCurrency === "CNY" && isHkTwMoLanguage(languages)) {
+    return null;
+  }
+  return tzCurrency;
+}
 
-  // China Mainland users commonly browse through overseas VPN nodes; keep CNY
-  // unless the IP or language indicates Hong Kong, Taiwan, or Macau.
-  if (
-    isChinaMainlandTimeZone(input.timeZone) &&
-    !(country !== null && HK_TW_MO_COUNTRIES.has(country)) &&
-    !hkTwMoLang
-  ) {
-    return "CNY";
+export function resolvePricingCurrency(input: RegionDetectionInput): PricingCurrencyCode {
+  // Prefer system timezone globally so developers on VPNs see their local currency.
+  const tzCurrency = resolveCurrencyFromTimeZone(input.timeZone, input.languages);
+  if (tzCurrency !== null) {
+    return tzCurrency;
   }
 
-  // Prefer IP country for non-CN conflicts so displayed prices match Paddle checkout.
-  const ipCurrency = mapCountryToCurrency(country);
+  // Fall back to Cloudflare edge IP country when timezone is unmapped (e.g. UTC, SG, CH).
+  const ipCurrency = mapCountryToCurrency(input.ipCountry);
   if (ipCurrency !== null) {
     return ipCurrency;
-  }
-
-  const tzCurrency = mapTimeZoneToCurrency(input.timeZone);
-  if (tzCurrency !== null && !(tzCurrency === "CNY" && hkTwMoLang)) {
-    return tzCurrency;
   }
 
   return FALLBACK_CURRENCY;
