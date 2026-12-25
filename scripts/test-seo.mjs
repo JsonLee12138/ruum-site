@@ -4,11 +4,35 @@ import test from "node:test";
 import { en } from "../src/i18n/en.ts";
 import { ja } from "../src/i18n/ja.ts";
 import { ko } from "../src/i18n/ko.ts";
+import { enLegal } from "../src/i18n/legal/en.ts";
+import { jaLegal } from "../src/i18n/legal/ja.ts";
+import { koLegal } from "../src/i18n/legal/ko.ts";
+import { zhLegal } from "../src/i18n/legal/zh.ts";
+import { enPricing } from "../src/i18n/pricing/en.ts";
+import { jaPricing } from "../src/i18n/pricing/ja.ts";
+import { koPricing } from "../src/i18n/pricing/ko.ts";
+import { zhPricing } from "../src/i18n/pricing/zh.ts";
 import { zh } from "../src/i18n/zh.ts";
 
 const LOCALES = { en, zh, ja, ko };
+const LEGAL_LOCALES = { en: enLegal, zh: zhLegal, ja: jaLegal, ko: koLegal };
+const PRICING_LOCALES = { en: enPricing, zh: zhPricing, ja: jaPricing, ko: koPricing };
 
+// Ordered longest-first so URLs/prefixes are stripped before shorter tokens.
 const ALLOWED_LOWERCASE_RUUM_TOKENS = [
+  "https://ruum-updates.jsonlee12138.com",
+  "https://ruum-api.jsonlee12138.com/v1/sentry-tunnel",
+  "https://ruum-api.jsonlee12138.com",
+  "https://ruum.jsonlee12138.com",
+  "https://github.com/JsonLee12138/ruum-site",
+  "ruum-updates.jsonlee12138.com",
+  "ruum-api.jsonlee12138.com",
+  "ruum.jsonlee12138.com",
+  "ruum-releases-api-v1",
+  "ruum-server",
+  "ruum-site",
+  "ruum-theme",
+  "ruum-locale",
   "~/.cache/ruum/ssh/",
   "~/.cache/ruum/ssh",
   "/Applications/ruum.app",
@@ -16,6 +40,26 @@ const ALLOWED_LOWERCASE_RUUM_TOKENS = [
   "ruum ssh --check",
   "ruum mcp --read-only",
   "ruum mcp",
+  "ruum config ai set",
+  "ruum@",
+];
+
+const BANNED_EN_CLICHES = [
+  /\bdelve\b/i,
+  /\btapestry\b/i,
+  /\bseamless(?:ly)?\b/i,
+  /\brobust\b/i,
+  /\bsynerg(?:y|ies|istic)\b/i,
+  /\bflywheel\b/i,
+  /\b10x\b/i,
+  /\bgame[- ]chang(?:er|ing)\b/i,
+  /\bmoreover\b/i,
+  /\bfurthermore\b/i,
+  /\bmove the needle\b/i,
+  /\bdouble down\b/i,
+  /\bunlock(?:s|ed|ing)?\b/i,
+  /\becosystem\b/i,
+  /\bleverag(?:e|es|ed|ing)\b/i,
 ];
 
 function readRepoFile(relativePath) {
@@ -101,9 +145,41 @@ test("4-locale SEO contract fields are defined and non-empty", () => {
       assertNonEmptyString(feature, `${locale}.meta.featureList[${idx}]`);
     }
 
+    assertNonEmptyString(copy.nav.pricing, `${locale}.nav.pricing`);
     assertNonEmptyString(copy.nav.logoAlt, `${locale}.nav.logoAlt`);
     assertNonEmptyString(copy.sandbox.screenshotAlt, `${locale}.sandbox.screenshotAlt`);
     assertNonEmptyString(copy.footer.logoAlt, `${locale}.footer.logoAlt`);
+    assertNonEmptyString(copy.footer.morNotice, `${locale}.footer.morNotice`);
+    assertNonEmptyString(copy.footer.groups.legal, `${locale}.footer.groups.legal`);
+    assertNonEmptyString(copy.footer.links.pricing, `${locale}.footer.links.pricing`);
+    assertNonEmptyString(copy.footer.links.terms, `${locale}.footer.links.terms`);
+    assertNonEmptyString(copy.footer.links.privacy, `${locale}.footer.links.privacy`);
+    assertNonEmptyString(copy.footer.links.refund, `${locale}.footer.links.refund`);
+  }
+
+  for (const [locale, legal] of Object.entries(LEGAL_LOCALES)) {
+    for (const docKey of ["terms", "privacy", "refund"]) {
+      assertNonEmptyString(legal[docKey].metaTitle, `${locale}.legal.${docKey}.metaTitle`);
+      assertNonEmptyString(
+        legal[docKey].metaDescription,
+        `${locale}.legal.${docKey}.metaDescription`,
+      );
+      assertNonEmptyString(legal[docKey].title, `${locale}.legal.${docKey}.title`);
+      assert.ok(
+        legal[docKey].sections.length >= 4,
+        `${locale}.legal.${docKey}.sections must have at least 4 entries`,
+      );
+    }
+  }
+
+  for (const [locale, pricing] of Object.entries(PRICING_LOCALES)) {
+    assertNonEmptyString(pricing.meta.title, `${locale}.pricing.meta.title`);
+    assertNonEmptyString(pricing.meta.description, `${locale}.pricing.meta.description`);
+    assertNonEmptyString(pricing.hero.titleLine1, `${locale}.pricing.hero.titleLine1`);
+    assert.ok(
+      pricing.faq.items.length >= 4,
+      `${locale}.pricing.faq.items must have at least 4 entries`,
+    );
   }
 });
 
@@ -121,6 +197,51 @@ test("4-locale prose enforces strict Ruum vs ruum casing invariant", () => {
         false,
         `Unexpected lowercase "ruum" in ${locale}.${path}: ${JSON.stringify(value)}`,
       );
+    }
+  }
+
+  for (const [locale, legal] of Object.entries(LEGAL_LOCALES)) {
+    const leaves = collectStringLeaves(legal, "", new Set());
+    for (const { path, value } of leaves) {
+      const sanitized = stripAllowedLowercaseTokens(value);
+      assert.equal(
+        /\bruum\b/.test(sanitized),
+        false,
+        `Unexpected lowercase "ruum" in ${locale}.legal.${path}: ${JSON.stringify(value)}`,
+      );
+    }
+  }
+
+  for (const [locale, pricing] of Object.entries(PRICING_LOCALES)) {
+    const leaves = collectStringLeaves(pricing, "", new Set());
+    for (const { path, value } of leaves) {
+      const sanitized = stripAllowedLowercaseTokens(value);
+      assert.equal(
+        /\bruum\b/.test(sanitized),
+        false,
+        `Unexpected lowercase "ruum" in ${locale}.pricing.${path}: ${JSON.stringify(value)}`,
+      );
+    }
+  }
+});
+
+test("English copy stays free of AI boilerplate and corporate clichés", () => {
+  const buckets = [
+    ["en", en],
+    ["en.pricing", enPricing],
+    ["en.legal", enLegal],
+  ];
+
+  for (const [label, obj] of buckets) {
+    const leaves = collectStringLeaves(obj, "", new Set());
+    for (const { path, value } of leaves) {
+      for (const pattern of BANNED_EN_CLICHES) {
+        assert.equal(
+          pattern.test(value),
+          false,
+          `Banned cliché ${pattern} found in ${label}.${path}: ${JSON.stringify(value)}`,
+        );
+      }
     }
   }
 });
@@ -149,6 +270,10 @@ test("Source invariants match Ruum branding, alt bindings, JSON-LD, and lazy scr
     false,
     'Footer.astro must not hardcode alt="ruum mark"',
   );
+  assert.ok(footer.includes("localePath(locale, 'pricing')"), "Footer must link to pricing");
+  assert.ok(footer.includes("localePath(locale, 'terms')"), "Footer must link to terms");
+  assert.ok(footer.includes("localePath(locale, 'privacy')"), "Footer must link to privacy");
+  assert.ok(footer.includes("localePath(locale, 'refund')"), "Footer must link to refund");
 
   const heroSandbox = readRepoFile("src/components/HeroSandbox.tsx");
   assert.ok(
@@ -186,6 +311,10 @@ test("Source invariants match Ruum branding, alt bindings, JSON-LD, and lazy scr
     "BaseLayout.astro must emit JSON-LD @graph with WebSite and SoftwareApplication",
   );
   assert.ok(
+    baseLayout.includes("'@type': 'AggregateOffer'"),
+    "BaseLayout.astro must include AggregateOffer for Ruum Cloud Pro Pass",
+  );
+  assert.ok(
     baseLayout.includes('<meta name="keywords" content={copy.meta.keywords} />'),
     "BaseLayout.astro must bind copy.meta.keywords",
   );
@@ -195,10 +324,12 @@ test("Source invariants match Ruum branding, alt bindings, JSON-LD, and lazy scr
     "BaseLayout.astro must bind copy.meta.ogImageAlt for OG and Twitter cards",
   );
   assert.ok(
-    baseLayout.includes(
-      "/bot|crawl|spider|slurp|bingpreview|mediapartners|lighthouse|headlesschrome/i",
-    ),
-    "BaseLayout.astro must exempt crawler user agents from locale auto-redirect",
+    baseLayout.includes("skipAutoLocaleRedirect"),
+    "BaseLayout.astro must skip auto-locale redirect on English compliance/pricing routes",
+  );
+  assert.ok(
+    baseLayout.includes("paddle/i"),
+    "BaseLayout.astro must exempt Paddle user agents from locale auto-redirect",
   );
 });
 
@@ -222,6 +353,10 @@ test("Built dist/ outputs include llms.txt, JSON-LD @graph, localized metadata, 
   assert.equal(existsSync(llmsPath), true, `${builtDir}/llms.txt must exist`);
   const llmsTxt = readFileSync(llmsPath, "utf8");
   assert.ok(llmsTxt.startsWith("# Ruum"), `${builtDir}/llms.txt must start with # Ruum`);
+  assert.ok(llmsTxt.includes("/pricing/"), `${builtDir}/llms.txt must list /pricing/`);
+  assert.ok(llmsTxt.includes("/terms/"), `${builtDir}/llms.txt must list /terms/`);
+  assert.ok(llmsTxt.includes("/privacy/"), `${builtDir}/llms.txt must list /privacy/`);
+  assert.ok(llmsTxt.includes("/refund/"), `${builtDir}/llms.txt must list /refund/`);
 
   const builtPages = [
     { file: `${builtDir}/index.html`, copy: en },
@@ -231,6 +366,13 @@ test("Built dist/ outputs include llms.txt, JSON-LD @graph, localized metadata, 
     { file: `${builtDir}/download/index.html`, copy: en },
     { file: `${builtDir}/zh/download/index.html`, copy: zh },
     { file: `${builtDir}/changelog/index.html`, copy: en },
+    { file: `${builtDir}/pricing/index.html`, copy: en },
+    { file: `${builtDir}/zh/pricing/index.html`, copy: zh },
+    { file: `${builtDir}/ja/pricing/index.html`, copy: ja },
+    { file: `${builtDir}/ko/pricing/index.html`, copy: ko },
+    { file: `${builtDir}/terms/index.html`, copy: en },
+    { file: `${builtDir}/privacy/index.html`, copy: en },
+    { file: `${builtDir}/refund/index.html`, copy: en },
   ];
 
   for (const { file, copy } of builtPages) {
@@ -246,6 +388,12 @@ test("Built dist/ outputs include llms.txt, JSON-LD @graph, localized metadata, 
       `${file} must set og:site_name content="Ruum"`,
     );
     assert.ok(html.includes(copy.meta.keywords), `${file} must include localized meta.keywords`);
+    assert.equal(html.includes("ko-fi.com"), false, `${file} must not contain ko-fi.com`);
+    assert.equal(
+      html.includes("wechat-reward.jpg"),
+      false,
+      `${file} must not contain wechat-reward.jpg`,
+    );
   }
 
   const builtHomePages = [
@@ -266,4 +414,79 @@ test("Built dist/ outputs include llms.txt, JSON-LD @graph, localized metadata, 
       `${file} must include >Ruum< in the header`,
     );
   }
+
+  // Verify all 16 new Paddle compliance & pricing routes exist and carry required disclosures
+  for (const prefix of ["", "zh/", "ja/", "ko/"]) {
+    for (const slug of ["pricing", "terms", "privacy", "refund"]) {
+      const htmlPath = `${builtDir}/${prefix}${slug}/index.html`;
+      assert.equal(
+        existsSync(new URL(`../${htmlPath}`, import.meta.url)),
+        true,
+        `${htmlPath} must exist`,
+      );
+      const html = readRepoFile(htmlPath);
+      assert.ok(html.includes("Paddle.com"), `${htmlPath} must mention Paddle.com`);
+      assert.ok(
+        html.includes("Merchant of Record"),
+        `${htmlPath} must disclose Merchant of Record`,
+      );
+    }
+
+    const termsHtml = readRepoFile(`${builtDir}/${prefix}terms/index.html`);
+    assert.ok(
+      termsHtml.includes("https://www.paddle.com/legal/terms"),
+      `${prefix}terms must link to Paddle Buyer Terms`,
+    );
+
+    const privacyHtml = readRepoFile(`${builtDir}/${prefix}privacy/index.html`);
+    assert.ok(
+      privacyHtml.includes("https://www.paddle.com/legal/privacy"),
+      `${prefix}privacy must link to Paddle Privacy Policy`,
+    );
+    assert.ok(
+      privacyHtml.includes("sentry-tunnel"),
+      `${prefix}privacy must disclose sentry-tunnel telemetry`,
+    );
+
+    const refundHtml = readRepoFile(`${builtDir}/${prefix}refund/index.html`);
+    assert.ok(refundHtml.includes("14"), `${prefix}refund must specify 14-day refund window`);
+
+    const pricingHtml = readRepoFile(`${builtDir}/${prefix}pricing/index.html`);
+    assert.equal(
+      /coming soon/i.test(pricingHtml),
+      false,
+      `${prefix}pricing must not contain vague "coming soon" placeholder`,
+    );
+
+    if (prefix === "zh/") {
+      assert.ok(pricingHtml.includes("CNY"), "zh/pricing must expose CNY");
+      assert.ok(pricingHtml.includes("¥24.9"), "zh/pricing must show ¥24.9");
+      assert.ok(pricingHtml.includes("USD"), "zh/pricing must also expose USD toggle");
+    } else {
+      assert.equal(
+        pricingHtml.includes("Alipay"),
+        false,
+        `${prefix}pricing must not mention Alipay`,
+      );
+      assert.equal(pricingHtml.includes("CNY"), false, `${prefix}pricing must not expose CNY`);
+      assert.equal(
+        pricingHtml.includes("支付宝"),
+        false,
+        `${prefix}pricing must not mention 支付宝`,
+      );
+    }
+  }
+
+  const enPricingHtml = readRepoFile(`${builtDir}/pricing/index.html`);
+  assert.ok(enPricingHtml.includes("$2.99"), "en pricing must include $2.99");
+  assert.ok(enPricingHtml.includes("$6.99"), "en pricing must include $6.99");
+  assert.ok(enPricingHtml.includes("$18.99"), "en pricing must include $18.99");
+  assert.ok(
+    readRepoFile(`${builtDir}/ja/pricing/index.html`).includes("¥2,480"),
+    "ja pricing must default to JPY ¥2,480",
+  );
+  assert.ok(
+    readRepoFile(`${builtDir}/ko/pricing/index.html`).includes("₩22,900"),
+    "ko pricing must default to KRW ₩22,900",
+  );
 });

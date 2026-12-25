@@ -4,7 +4,7 @@ import { LOCALES, localePath } from "../i18n";
 
 export const prerender = true;
 
-const SUBPATHS = ["", "download", "changelog"] as const;
+const SUBPATHS = ["", "pricing", "download", "changelog", "terms", "privacy", "refund"] as const;
 
 export const GET: APIRoute = ({ site }) => {
   const origin = (site?.toString() || "https://ruum.jsonlee12138.com").replace(/\/$/, "");
@@ -20,7 +20,14 @@ export const GET: APIRoute = ({ site }) => {
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${localePath("en", subpath)}" />`,
     );
 
-    const priority = subpath === "" ? "1.0" : subpath === "download" ? "0.9" : "0.7";
+    const priority =
+      subpath === ""
+        ? "1.0"
+        : subpath === "download" || subpath === "pricing"
+          ? "0.9"
+          : subpath === "changelog"
+            ? "0.7"
+            : "0.6";
 
     for (const loc of LOCALES) {
       const fullUrl = `${origin}${localePath(loc, subpath)}`;
