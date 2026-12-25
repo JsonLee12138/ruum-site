@@ -1,0 +1,173 @@
+---
+import { localePath, type Locale } from '../i18n';
+import { PADDLE_BUYER_TERMS_URL } from '../i18n/legal';
+import { getPricingCopy } from '../i18n/pricing';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import PricingTiers from './PricingTiers';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const pricing = getPricingCopy(locale);
+const downloadHref = localePath(locale, 'download');
+const termsHref = localePath(locale, 'terms');
+const privacyHref = localePath(locale, 'privacy');
+const refundHref = localePath(locale, 'refund');
+---
+
+<BaseLayout
+  locale={locale}
+  title={pricing.meta.title}
+  description={pricing.meta.description}
+  subpath="pricing"
+>
+  <Header locale={locale} subpath="pricing" />
+
+  <main class="drafting-grid min-h-[75vh]">
+    <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 space-y-12">
+      <!-- Hero -->
+      <header class="max-w-[780px] space-y-4">
+        <span class="badge-mono text-amber">{pricing.hero.eyebrow}</span>
+        <h1 class="text-[34px] sm:text-[50px] font-bold tracking-[-0.03em] leading-[1.08] text-ink m-0">
+          <span class="block">{pricing.hero.titleLine1}</span>
+          <span class="block">{pricing.hero.titleLine2}</span>
+        </h1>
+        <p class="text-[15.5px] sm:text-[17px] leading-[1.6] text-ink-secondary m-0 max-w-[680px]">
+          {pricing.hero.subtitle}
+        </p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          {
+            pricing.hero.badges.map((badge) => (
+              <span class="badge-mono text-ink">
+                <span class="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
+                {badge}
+              </span>
+            ))
+          }
+        </div>
+      </header>
+
+      <!-- Interactive currency switcher & tier cards -->
+      <PricingTiers client:load locale={locale} copy={pricing} downloadHref={downloadHref} />
+
+      <!-- Full comparison table (SSR) -->
+      <section class="slab overflow-hidden" aria-labelledby="pricing-compare-heading">
+        <div class="border-b border-hairline bg-inset/50 px-5 py-3.5">
+          <h2 id="pricing-compare-heading" class="text-[16px] font-bold tracking-[-0.015em] text-ink m-0">
+            {pricing.comparison.heading}
+          </h2>
+        </div>
+        <div class="overflow-x-auto ruum-scroll">
+          <table class="w-full text-left border-collapse text-[13.5px]">
+            <thead>
+              <tr class="border-b border-hairline bg-inset/30 font-mono text-[11.5px] text-ink-muted">
+                <th class="py-2.5 px-5 font-medium">{pricing.comparison.featureCol}</th>
+                <th class="py-2.5 px-5 font-medium">{pricing.comparison.freeCol}</th>
+                <th class="py-2.5 px-5 font-medium text-amber">{pricing.comparison.proCol}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                pricing.comparison.rows.map((row) => (
+                  <tr class="border-b border-hairline last:border-b-0">
+                    <td class="py-3 px-5 font-medium text-ink">{row.feature}</td>
+                    <td class="py-3 px-5 text-ink-secondary">{row.freeValue}</td>
+                    <td class="py-3 px-5 text-ink font-medium">{row.proValue}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Paddle MoR & Legal links -->
+      <section class="slab border-strong bg-surface p-6 sm:p-7 space-y-4">
+        <div class="space-y-1.5 max-w-[820px]">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber">
+            {pricing.morBox.eyebrow}
+          </span>
+          <h2 class="text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-ink m-0">
+            {pricing.morBox.title}
+          </h2>
+          <p class="text-[14px] leading-relaxed text-ink-secondary m-0">{pricing.morBox.body}</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a href={refundHref} class="btn-secondary px-3 py-1.5 text-[12.5px] no-underline">
+            {pricing.morBox.linksLabel.refund}
+          </a>
+          <a href={termsHref} class="btn-secondary px-3 py-1.5 text-[12.5px] no-underline">
+            {pricing.morBox.linksLabel.terms}
+          </a>
+          <a href={privacyHref} class="btn-secondary px-3 py-1.5 text-[12.5px] no-underline">
+            {pricing.morBox.linksLabel.privacy}
+          </a>
+          <a
+            href={PADDLE_BUYER_TERMS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-3 py-1.5 font-mono text-[12px] text-ink-secondary hover:text-amber no-underline"
+          >
+            <span>{pricing.morBox.linksLabel.paddleTerms}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Honest Fair Use Policy -->
+      <section class="space-y-4">
+        <div class="max-w-[740px] space-y-2">
+          <span class="badge-mono text-amber">{pricing.fup.eyebrow}</span>
+          <h2 class="text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-ink m-0">
+            {pricing.fup.title}
+          </h2>
+          <p class="text-[14.5px] leading-relaxed text-ink-secondary m-0">{pricing.fup.body}</p>
+        </div>
+
+        <div class="grid gap-px bg-hairline border border-hairline md:grid-cols-3">
+          {
+            pricing.fup.zones.map((zone) => (
+              <div class="bg-surface p-5 space-y-1.5">
+                <div class="font-mono text-[11px] font-semibold tracking-wider text-amber">
+                  {zone.label}
+                </div>
+                <h3 class="text-[15.5px] font-semibold text-ink m-0">{zone.title}</h3>
+                <p class="text-[13.5px] leading-relaxed text-ink-secondary m-0">{zone.detail}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="space-y-4">
+        <div class="space-y-1.5">
+          <span class="badge-mono">{pricing.faq.eyebrow}</span>
+          <h2 class="text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-ink m-0">
+            {pricing.faq.title}
+          </h2>
+        </div>
+
+        <div class="slab divide-y divide-hairline">
+          {
+            pricing.faq.items.map((item) => (
+              <div class="p-5 sm:p-6 space-y-2">
+                <h3 class="text-[15.5px] font-semibold text-ink m-0">{item.question}</h3>
+                <p class="text-[14px] leading-relaxed text-ink-secondary m-0 max-w-[820px]">
+                  {item.answer}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer locale={locale} subpath="pricing" />
+</BaseLayout>
